@@ -1,3 +1,4 @@
+// Sketchbook v0.4 (MIT, © 2020 swift502), modificado para Sinú Quest: escala de la cúpula según el plano lejano; sombras en cascada reducidas o desactivadas en el perfil Medio.
 import { SkyShader } from '../../lib/shaders/SkyShader';
 import * as THREE from 'three';
 import { World } from './World';
@@ -54,6 +55,9 @@ export class Sky extends THREE.Object3D implements IUpdatable
 			new THREE.SphereBufferGeometry(1000, 24, 12),
 			this.skyMaterial
 		);
+		// La cúpula debe quedar dentro del plano lejano de la cámara (perfil Medio usa far = 600).
+		this.skyMesh.scale.setScalar(Math.min(1, (world.camera.far * 0.92) / 1000));
+		this.skyMesh.frustumCulled = false;
 		this.attach(this.skyMesh);
 
 		// Ambient light
@@ -87,18 +91,20 @@ export class Sky extends THREE.Object3D implements IUpdatable
 			return arr;
 		};
 
+		const high = world.quality !== 'medium';
 		this.csm = new CSM({
 			fov: 80,
-			far: 250,	// maxFar
+			far: high ? 250 : 120,	// maxFar
 			lightIntensity: 2.5,
-			cascades: 3,
-			shadowMapSize: 2048,
+			cascades: high ? 3 : 1,
+			shadowMapSize: high ? 2048 : 512,
 			camera: world.camera,
 			parent: world.graphicsWorld,
 			mode: 'custom',
 			customSplitsCallback: splitsCallback
 		});
-		this.csm.fade = true;
+		this.csm.fade = high;
+		if (!high) this.csm.lights.forEach((light) => { light.castShadow = false; });
 
 		this.refreshSunPosition();
 		
@@ -109,6 +115,7 @@ export class Sky extends THREE.Object3D implements IUpdatable
 	public update(timeScale: number): void
 	{
 		this.position.copy(this.world.camera.position);
+		this.skyMaterial.uniforms.cameraPos.value.copy(this.world.camera.position);
 		this.refreshSunPosition();
 
 		this.csm.update(this.world.camera.matrix);
@@ -125,6 +132,16 @@ export class Sky extends THREE.Object3D implements IUpdatable
 
 		this.skyMaterial.uniforms.sunPosition.value.copy(this.sunPosition);
 		this.skyMaterial.uniforms.cameraPos.value.copy(this.world.camera.position);
+	}
+
+	/** Ajusta la intensidad del sol y de la luz ambiental (escenarios con colores de vértice claros). */
+	public setLightLevels(sun: number, hemiMin: number, hemiMax: number): void
+	{
+		this.csm.lights.forEach((light) => { light.intensity = sun; });
+		(this.csm as any).lightIntensity = sun;
+		this.minHemiIntensity = hemiMin;
+		this.maxHemiIntensity = hemiMax;
+		this.refreshHemiIntensity();
 	}
 
 	public refreshHemiIntensity(): void

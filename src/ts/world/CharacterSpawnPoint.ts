@@ -1,3 +1,4 @@
+// Sketchbook v0.4 (MIT, © 2020 swift502), modificado para Sinú Quest: ruta de modelos configurable (world.assetsPath).
 import { ISpawnPoint } from '../interfaces/ISpawnPoint';
 import * as THREE from 'three';
 import { World } from './World';
@@ -16,7 +17,7 @@ export class CharacterSpawnPoint implements ISpawnPoint
 	
 	public spawn(loadingManager: LoadingManager, world: World): void
 	{
-		loadingManager.loadGLTF('build/assets/boxman.glb', (model) =>
+		loadingManager.loadGLTF(world.assetsPath + 'boxman.glb', (model) =>
 		{
 			let player = new Character(model);
 			

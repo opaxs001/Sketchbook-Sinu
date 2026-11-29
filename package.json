@@ -1,49 +1,53 @@
 {
-  "name": "sketchbook",
-  "version": "0.4.0",
-  "description": "3D playground built on three.js and cannon.js",
+  "name": "sinu-quest",
+  "version": "2.0.0",
+  "description": "Sinú Quest — La ruta de los datos. Videojuego educativo de matemáticas (grado décimo) construido sobre el motor Sketchbook (three.js + cannon.js).",
   "keywords": [
-    "3d",
+    "educación",
+    "matemáticas",
+    "río Sinú",
+    "sketchbook",
     "threejs",
     "cannonjs",
-    "game",
-    "engine",
-    "typescript",
-    "sketchbook"
+    "game"
   ],
-  "main": "build/sketchbook.min.js",
-  "types": "build/types/sketchbook.d.ts",
+  "private": true,
   "scripts": {
-    "dev": "webpack-dev-server --config webpack.dev.js",
-    "build": "webpack --config webpack.prod.js"
+    "dev": "webpack serve --config webpack.dev.js",
+    "build": "webpack --config webpack.prod.js",
+    "serve": "node tools/serve.js",
+    "test": "tsc -p tsconfig.test.json && node --test \".test-dist/tests/*.test.js\"",
+    "test:e2e": "node tools/e2e.js",
+    "zip": "node tools/package-zip.js"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/swift502/Sketchbook.git"
   },
-  "author": "swift502 <blaha.j502@gmail.com> (http://jblaha.art/)",
+  "author": "Acosprimi Polo Romero (Sinú Quest) · swift502 (Sketchbook engine)",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/swift502/Sketchbook/issues"
-  },
-  "homepage": "https://github.com/swift502/Sketchbook",
   "devDependencies": {
-    "@types/jquery": "^3.5.5",
+    "@sparticuz/chromium": "131.0.1",
     "@types/lodash": "^4.14.168",
-    "css-loader": "^3.6.0",
-    "style-loader": "^1.3.0",
-    "ts-loader": "^6.2.2",
-    "typescript": "^3.9.9",
-    "webpack": "^4.46.0",
-    "webpack-cli": "^3.3.12",
-    "webpack-dev-server": "^3.11.2",
-    "webpack-merge": "^4.2.2"
+    "@types/node": "^20.11.0",
+    "css-loader": "^7.1.2",
+    "puppeteer-core": "23.11.1",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "~5.9.3",
+    "webpack": "^5.95.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.1.0",
+    "webpack-merge": "^6.0.1"
   },
   "dependencies": {
-    "jquery": "^3.6.0",
+    "@fontsource/atkinson-hyperlegible": "^5.0.0",
+    "@fontsource/fraunces": "^5.0.0",
     "lodash": "^4.17.21",
-    "sweetalert2": "^9.17.2",
     "three": "0.113.0",
     "three-csm": "1.0.2"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

@@ -1,3 +1,4 @@
+// Sketchbook v0.4 (MIT, © 2020 swift502), modificado para Sinú Quest: la solicitud de bajar persiste hasta que el auto se detiene (toques breves o pocos fps); ayuda en español.
 import * as CANNON from 'cannon';
 
 import { Vehicle } from './Vehicle';
@@ -150,12 +151,17 @@ export class Car extends Vehicle implements IControllable
 		{
 			let speed = this.collision.velocity.length();
 
-			if (speed > 0.1 && speed < 4)
+			// Sinú Quest: la solicitud de bajar queda registrada aunque la tecla se suelte
+			// enseguida (toques breves en pantallas táctiles o con pocos fps); el auto frena
+			// hasta detenerse y luego el personaje baja.
+			if (speed > 0.1)
 			{
 				this.triggerAction('brake', true);
 			}
 			else
 			{
+				this.characterWantsToExit = false;
+				this.triggerAction('brake', false);
 				this.forceCharacterOut();
 			}
 		}
@@ -268,8 +274,9 @@ export class Car extends Vehicle implements IControllable
 		{
 			this.characterWantsToExit = true;
 		}
-		if (this.actions.exitVehicle.justReleased)
+		if ((this.actions.throttle.justPressed || this.actions.reverse.justPressed) && this.characterWantsToExit)
 		{
+			// Acelerar cancela la solicitud de bajar.
 			this.characterWantsToExit = false;
 			this.triggerAction('brake', false);
 		}
@@ -296,34 +303,12 @@ export class Car extends Vehicle implements IControllable
 		super.inputReceiverInit();
 
 		this.world.updateControls([
-			{
-				keys: ['W', 'S'],
-				desc: 'Accelerate, Brake / Reverse'
-			},
-			{
-				keys: ['A', 'D'],
-				desc: 'Steering'
-			},
-			{
-				keys: ['Space'],
-				desc: 'Handbrake'
-			},
-			{
-				keys: ['V'],
-				desc: 'View select'
-			},
-			{
-				keys: ['F'],
-				desc: 'Exit vehicle'
-			},
-			{
-				keys: ['Shift', '+', 'R'],
-				desc: 'Respawn'
-			},
-			{
-				keys: ['Shift', '+', 'C'],
-				desc: 'Free camera'
-			},
+			{ keys: ['W', 'S'], desc: 'Acelerar · frenar / reversa' },
+			{ keys: ['A', 'D'], desc: 'Dirección' },
+			{ keys: ['Espacio'], desc: 'Freno de mano' },
+			{ keys: ['V'], desc: 'Cambiar vista' },
+			{ keys: ['F'], desc: 'Bajar del vehículo' },
+			{ keys: ['Shift', '+', 'R'], desc: 'Volver a la última estación' },
 		]);
 	}
 

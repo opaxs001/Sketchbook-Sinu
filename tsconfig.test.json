@@ -1,0 +1,23 @@
+{
+    "include": [
+        "src/sinu/data/**/*",
+        "src/sinu/game/progress.ts",
+        "tests/**/*"
+    ],
+    "compilerOptions": {
+        "module": "commonjs",
+        "target": "es2019",
+        "lib": [
+            "es2019",
+            "dom"
+        ],
+        "moduleResolution": "node",
+        "outDir": ".test-dist",
+        "rootDir": ".",
+        "strict": false,
+        "skipLibCheck": true,
+        "types": [
+            "node"
+        ]
+    }
+}

@@ -1,3 +1,4 @@
+// Sketchbook v0.4 (MIT, © 2020 swift502), modificado para Sinú Quest: textos de ayuda en español, radio de cámara configurable, cámara libre solo en modo desarrollador y rueda del ratón mediante World.handleWheel.
 import * as THREE from 'three';
 import * as CANNON from 'cannon';
 import * as _ from 'lodash';
@@ -284,7 +285,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 		else
 		{
 			// Free camera
-			if (code === 'KeyC' && pressed === true && event.shiftKey === true)
+			if (code === 'KeyC' && pressed === true && event.shiftKey === true && this.world.dev)
 			{
 				this.resetControls();
 				this.world.cameraOperator.characterCaller = this;
@@ -351,7 +352,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 		}
 		else
 		{
-			this.world.scrollTheTimeScale(value);
+			this.world.handleWheel(value);
 		}
 	}
 
@@ -444,7 +445,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 			return;
 		}
 
-		this.world.cameraOperator.setRadius(1.6, true);
+		this.world.cameraOperator.setRadius(this.world.characterCameraRadius, true);
 		this.world.cameraOperator.followMode = false;
 		// this.world.dirLight.target = this;
 
@@ -453,32 +454,16 @@ export class Character extends THREE.Object3D implements IWorldEntity
 
 	public displayControls(): void
 	{
-		this.world.updateControls([
-			{
-				keys: ['W', 'A', 'S', 'D'],
-				desc: 'Movement'
-			},
-			{
-				keys: ['Shift'],
-				desc: 'Sprint'
-			},
-			{
-				keys: ['Space'],
-				desc: 'Jump'
-			},
-			{
-				keys: ['F', 'or', 'G'],
-				desc: 'Enter vehicle'
-			},
-			{
-				keys: ['Shift', '+', 'R'],
-				desc: 'Respawn'
-			},
-			{
-				keys: ['Shift', '+', 'C'],
-				desc: 'Free camera'
-			},
-		]);
+		const rows = [
+			{ keys: ['W', 'A', 'S', 'D'], desc: 'Caminar' },
+			{ keys: ['Shift'], desc: 'Correr' },
+			{ keys: ['Espacio'], desc: 'Saltar' },
+			{ keys: ['E'], desc: 'Interactuar' },
+			{ keys: ['F', 'o', 'G'], desc: 'Subir a vehículo (conductor / pasajero)' },
+			{ keys: ['Shift', '+', 'R'], desc: 'Volver a la última estación' },
+		];
+		if (this.world.dev) rows.push({ keys: ['Shift', '+', 'C'], desc: 'Cámara libre (desarrollo)' });
+		this.world.updateControls(rows);
 	}
 
 	public inputReceiverUpdate(timeStep: number): void
