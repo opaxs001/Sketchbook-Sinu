@@ -146,6 +146,23 @@ Sketchbook: `build/`, `src/blend/`, `src/css/`, `index.html` en la raíz y
 `src/ts/sketchbook.ts`. El ZIP de entrega no los incluye para no duplicar 77 MB; siguen
 disponibles en el repositorio original.
 
+## Publicar en Vercel (u otro hosting estático)
+
+El juego es un sitio estático: lo que se publica es la carpeta **`dist/`** que genera
+`npm run build`, no `public/` (esa carpeta solo tiene la plantilla, sin el JavaScript compilado).
+
+El repositorio incluye `vercel.json`, que configura Vercel solo:
+
+- instalación con `npm ci`;
+- build con `npm run build`;
+- publicación de `dist/`.
+
+Basta con importar el repositorio en Vercel y desplegar. En otro hosting, ejecuta
+`npm run build` y sube el contenido de `dist/`.
+
+Si la página se queda en «Cargando…» o muestra «No se encontró js/sinuquest.js», el hosting
+está publicando una carpeta equivocada.
+
 ## Documentación
 
 - [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md): diseño del juego, correspondencia con la
