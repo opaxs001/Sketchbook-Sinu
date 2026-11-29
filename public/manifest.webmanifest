@@ -1,0 +1,11 @@
+{
+	"name": "Sinú Quest — La ruta de los datos",
+	"short_name": "Sinú Quest",
+	"lang": "es-CO",
+	"start_url": "./index.html",
+	"display": "fullscreen",
+	"orientation": "landscape",
+	"background_color": "#0b1d20",
+	"theme_color": "#0b1d20",
+	"icons": [{ "src": "favicon.ico", "sizes": "48x48", "type": "image/x-icon" }]
+}

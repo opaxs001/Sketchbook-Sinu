@@ -1,3 +1,4 @@
+// Sketchbook v0.4 (MIT, © 2020 swift502), modificado para Sinú Quest: ayuda de controles en español.
 import * as THREE from 'three';
 import * as CANNON from 'cannon';
 
@@ -373,46 +374,15 @@ export class Airplane extends Vehicle implements IControllable, IWorldEntity
 		super.inputReceiverInit();
 
 		this.world.updateControls([
-			{
-				keys: ['Shift'],
-				desc: 'Accelerate'
-			},
-			{
-				keys: ['Space'],
-				desc: 'Decelerate'
-			},
-			{
-				keys: ['W', 'S'],
-				desc: 'Elevators'
-			},
-			{
-				keys: ['A', 'D'],
-				desc: 'Ailerons'
-			},
-			{
-				keys: ['Q', 'E'],
-				desc: 'Rudder / Steering'
-			},
-			{
-				keys: ['B'],
-				desc: 'Brake'
-			},
-			{
-				keys: ['V'],
-				desc: 'View select'
-			},
-			{
-				keys: ['F'],
-				desc: 'Exit vehicle'
-			},
-			{
-				keys: ['Shift', '+', 'R'],
-				desc: 'Respawn'
-			},
-			{
-				keys: ['Shift', '+', 'C'],
-				desc: 'Free camera'
-			},
+			{ keys: ['Shift'], desc: 'Acelerar' },
+			{ keys: ['Espacio'], desc: 'Desacelerar' },
+			{ keys: ['W', 'S'], desc: 'Timón de profundidad' },
+			{ keys: ['A', 'D'], desc: 'Alerones' },
+			{ keys: ['Q', 'E'], desc: 'Timón / dirección' },
+			{ keys: ['B'], desc: 'Freno' },
+			{ keys: ['V'], desc: 'Cambiar vista' },
+			{ keys: ['F'], desc: 'Bajar del avión' },
+			{ keys: ['Shift', '+', 'R'], desc: 'Volver a la última estación' },
 		]);
 	}
 }

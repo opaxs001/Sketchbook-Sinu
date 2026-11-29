@@ -1,13 +1,17 @@
 {
     "include": [
-        "src/ts/**/*"
+        "src/ts/**/*",
+        "src/sinu/**/*"
     ],
     "compilerOptions": {
-        "module": "commonjs",
-        "target": "es5",
+        "module": "esnext",
+        "target": "es2017",
+        "lib": ["dom", "dom.iterable", "es2019"],
         "moduleResolution": "node",
-        "declaration": true,
-        "declarationDir": "build/types",
+        "esModuleInterop": false,
+        "allowSyntheticDefaultImports": true,
+        "skipLibCheck": true,
+        "sourceMap": true,
         "baseUrl": ".",
         "paths": {
             "cannon" : ["src/lib/cannon/cannon"]

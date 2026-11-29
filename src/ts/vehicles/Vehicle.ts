@@ -1,8 +1,9 @@
+// Sketchbook v0.4 (MIT, © 2020 swift502), modificado para Sinú Quest: import de lodash compatible con TS 5, cámara libre solo en modo desarrollador y rueda del ratón mediante World.handleWheel.
 import { Character } from '../characters/Character';
 import * as THREE from 'three';
 import * as CANNON from 'cannon';
 import { World } from '../world/World';
-import _ = require('lodash');
+import * as _ from 'lodash';
 import { KeyBinding } from '../core/KeyBinding';
 import { VehicleSeat } from './VehicleSeat';
 import { Wheel } from './Wheel';
@@ -161,7 +162,7 @@ export abstract class Vehicle extends THREE.Object3D implements IWorldEntity
 	public handleKeyboardEvent(event: KeyboardEvent, code: string, pressed: boolean): void
 	{
 		// Free camera
-		if (code === 'KeyC' && pressed === true && event.shiftKey === true)
+		if (code === 'KeyC' && pressed === true && event.shiftKey === true && this.world.dev)
 		{
 			this.resetControls();
 			this.world.cameraOperator.characterCaller = this.controllingCharacter;
@@ -244,7 +245,7 @@ export abstract class Vehicle extends THREE.Object3D implements IWorldEntity
 
 	public handleMouseWheel(event: WheelEvent, value: number): void
 	{
-		this.world.scrollTheTimeScale(value);
+		this.world.handleWheel(value);
 	}
 
 	public inputReceiverInit(): void

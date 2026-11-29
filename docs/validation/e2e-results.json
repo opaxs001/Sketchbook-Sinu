@@ -1,0 +1,848 @@
+{
+  "date": "2026-11-29T18:54:46.015Z",
+  "browser": "Chromium 131 (headless, WebGL SwiftShader)",
+  "ok": true,
+  "total": 161,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Menú de inicio, créditos, configuración y contenidos",
+      "ok": true,
+      "ms": 9392,
+      "checks": [
+        {
+          "label": "Botón #menu-start presente",
+          "ok": true
+        },
+        {
+          "label": "Botón #menu-continue presente",
+          "ok": true
+        },
+        {
+          "label": "Botón #menu-contents presente",
+          "ok": true
+        },
+        {
+          "label": "Botón #menu-credits presente",
+          "ok": true
+        },
+        {
+          "label": "Botón #menu-settings presente",
+          "ok": true
+        },
+        {
+          "label": "Botón #menu-fullscreen presente",
+          "ok": true
+        },
+        {
+          "label": "«Continuar partida» deshabilitado sin partidas",
+          "ok": true
+        },
+        {
+          "label": "Créditos mencionan «Acosprimi Polo Romero»",
+          "ok": true
+        },
+        {
+          "label": "Créditos mencionan «Universidad de Córdoba»",
+          "ok": true
+        },
+        {
+          "label": "Créditos mencionan «Licenciatura en Informática»",
+          "ok": true
+        },
+        {
+          "label": "Créditos mencionan «Inteligencia Artificial Aplicada a la Educación»",
+          "ok": true
+        },
+        {
+          "label": "Créditos mencionan «Víctor Castro Pérez»",
+          "ok": true
+        },
+        {
+          "label": "Créditos mencionan «Sketchbook»",
+          "ok": true
+        },
+        {
+          "label": "Créditos mencionan «swift502»",
+          "ok": true
+        },
+        {
+          "label": "Créditos mencionan «MIT»",
+          "ok": true
+        },
+        {
+          "label": "Créditos mencionan «three.js»",
+          "ok": true
+        },
+        {
+          "label": "Créditos mencionan «cannon.js»",
+          "ok": true
+        },
+        {
+          "label": "Configuración incluye «Perfil gráfico»",
+          "ok": true
+        },
+        {
+          "label": "Configuración incluye «Narración»",
+          "ok": true
+        },
+        {
+          "label": "Configuración incluye «Subtítulos»",
+          "ok": true
+        },
+        {
+          "label": "Configuración incluye «Contraste»",
+          "ok": true
+        },
+        {
+          "label": "Configuración incluye «Modo desarrollador»",
+          "ok": true
+        },
+        {
+          "label": "Pantalla completa responde (activa o explica la alternativa)",
+          "ok": true
+        },
+        {
+          "label": "Contenidos abre la Casa de los Saberes con tarjetas (8 temas + refuerzo)",
+          "ok": true,
+          "detail": 11
+        },
+        {
+          "label": "Un contenido se abre como actividad desde el menú",
+          "ok": true
+        },
+        {
+          "label": "Sin errores de JavaScript en la consola",
+          "ok": true,
+          "detail": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "Mundo 3D (perfil Medio): física, estaciones, diagnóstico, vehículos",
+      "ok": true,
+      "ms": 72513,
+      "checks": [
+        {
+          "label": "El mundo 3D carga",
+          "ok": true,
+          "detail": "2041 ms"
+        },
+        {
+          "label": "HUD y minimapa visibles",
+          "ok": true
+        },
+        {
+          "label": "Ayuda de controles visible",
+          "ok": true
+        },
+        {
+          "label": "El personaje reposa sobre el terreno (no atraviesa el Trimesh)",
+          "ok": true,
+          "detail": {
+            "y": 1.969999976158142,
+            "terreno": 1.4
+          }
+        },
+        {
+          "label": "W mueve al personaje (> 2 m)",
+          "ok": true,
+          "detail": "2.60"
+        },
+        {
+          "label": "Tras caminar sigue sobre el terreno",
+          "ok": true,
+          "detail": {
+            "y": 1.969999976158142,
+            "terreno": 1.4
+          }
+        },
+        {
+          "label": "Espacio hace saltar al personaje",
+          "ok": true,
+          "detail": {
+            "antes": 1.969999976158142,
+            "maximo": 2.422856640723669
+          }
+        },
+        {
+          "label": "Cerca del Muelle se detecta la estación",
+          "ok": true
+        },
+        {
+          "label": "El aviso indica que está bloqueada",
+          "ok": true
+        },
+        {
+          "label": "E en estación bloqueada explica qué falta",
+          "ok": true,
+          "detail": "Muelle de las Coordenadas · bloqueada\n\nPara abrir Muelle de las Coordenadas completa primero: Base Sinú.\n\nEntendido"
+        },
+        {
+          "label": "Cerca de la Base se detecta la estación",
+          "ok": true
+        },
+        {
+          "label": "E abre el panel de la Base Sinú",
+          "ok": true
+        },
+        {
+          "label": "El mundo se suspende con paneles abiertos",
+          "ok": true
+        },
+        {
+          "label": "Actividad bloqueada antes del diagnóstico",
+          "ok": true
+        },
+        {
+          "label": "Diagnóstico sin botón de pistas",
+          "ok": true
+        },
+        {
+          "label": "Diagnóstico muestra resultados solo al final: 5 de 5",
+          "ok": true,
+          "detail": "BASE SINÚ · DIAGNÓSTICO\nDiagnóstico inicial\nDiagnóstico terminado: 5 de 5\n\nAhora sí puedes ver las soluciones. Este resultado no es una nota: es tu punto de partida.\n\nReto\tTu respuesta\tResultado\tExpli"
+        },
+        {
+          "label": "Diagnóstico registrado con 5 respuestas únicas",
+          "ok": true,
+          "detail": {
+            "fin": true,
+            "n": 5
+          }
+        },
+        {
+          "label": "Comparación desbloqueada tras el diagnóstico",
+          "ok": true
+        },
+        {
+          "label": "Caer al río devuelve al personaje a la orilla",
+          "ok": true,
+          "detail": {
+            "x": -17.59619013089794,
+            "y": 2.3625816220751594,
+            "z": 49.31319718025655,
+            "suspended": false,
+            "mode": "foot",
+            "state": "br",
+            "overlay": false,
+            "t": 13.807099999997924,
+            "ts": 1,
+            "tst": 1,
+            "phys": true,
+            "inWorld": true,
+            "hidden": false,
+            "ready": true,
+            "dt": 1.6686333333341317,
+            "wall": 1.611
+          }
+        },
+        {
+          "label": "El tablero del puente tiene colisión (el personaje se sostiene)",
+          "ok": true,
+          "detail": {
+            "y": 2.17,
+            "deckY": 1.6
+          }
+        },
+        {
+          "label": "El automóvil aparece junto al jugador sin salir despedido",
+          "ok": true,
+          "detail": {
+            "d": 7.246483819436384,
+            "v": 0.12754892385496036
+          }
+        },
+        {
+          "label": "F sube al automóvil",
+          "ok": true
+        },
+        {
+          "label": "Controles de conducción en la ayuda",
+          "ok": true
+        },
+        {
+          "label": "El automóvil avanza con W (> 3 m)",
+          "ok": true,
+          "detail": "4.07"
+        },
+        {
+          "label": "El automóvil rueda sobre el terreno",
+          "ok": true,
+          "detail": {
+            "y": 1.540057742357216,
+            "terreno": 1.1205969896247594
+          }
+        },
+        {
+          "label": "F baja del automóvil",
+          "ok": true
+        },
+        {
+          "label": "F sube al helicóptero",
+          "ok": true
+        },
+        {
+          "label": "El helicóptero se eleva con Shift",
+          "ok": true,
+          "detail": {
+            "y": 6.7297002537222035,
+            "terreno": 4.5
+          }
+        },
+        {
+          "label": "M abre el mapa con viaje rápido",
+          "ok": true
+        },
+        {
+          "label": "El viaje rápido baja del helicóptero y lleva a la Base",
+          "ok": true
+        },
+        {
+          "label": "El helicóptero vuelve a su helipuerto",
+          "ok": true,
+          "detail": "0.00"
+        },
+        {
+          "label": "Tras el viaje rápido el personaje responde a los controles",
+          "ok": true
+        },
+        {
+          "label": "P abre «Mi avance»",
+          "ok": true
+        },
+        {
+          "label": "Esc abre el menú de pausa",
+          "ok": true
+        },
+        {
+          "label": "Rendimiento medido (WebGL por software, referencia)",
+          "ok": true,
+          "detail": "11.0 fps"
+        },
+        {
+          "label": "Tras recargar, «Continuar partida» está disponible",
+          "ok": true
+        },
+        {
+          "label": "La partida continúa con el diagnóstico guardado",
+          "ok": true
+        },
+        {
+          "label": "Sin errores de JavaScript en la consola",
+          "ok": true,
+          "detail": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "Perfil Alto (sombras y materiales PBR)",
+      "ok": true,
+      "ms": 8481,
+      "checks": [
+        {
+          "label": "El mundo 3D (Alto) carga",
+          "ok": true
+        },
+        {
+          "label": "Sombras activas en Alto",
+          "ok": true
+        },
+        {
+          "label": "Sin errores de JavaScript en la consola",
+          "ok": true,
+          "detail": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "Perfil Bajo (2D, sin WebGL)",
+      "ok": true,
+      "ms": 8619,
+      "checks": [
+        {
+          "label": "Se muestra el mapa 2D",
+          "ok": true
+        },
+        {
+          "label": "No se crea ningún canvas WebGL",
+          "ok": true
+        },
+        {
+          "label": "Tocar la Base abre su panel",
+          "ok": true
+        },
+        {
+          "label": "Teclado: Enter sobre una estación la abre",
+          "ok": true
+        },
+        {
+          "label": "Estación bloqueada en 2D explica el requisito",
+          "ok": true
+        },
+        {
+          "label": "Sin errores de JavaScript en la consola",
+          "ok": true,
+          "detail": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "Móvil/tableta: controles táctiles en 3D",
+      "ok": true,
+      "ms": 9352,
+      "checks": [
+        {
+          "label": "Capa táctil visible",
+          "ok": true
+        },
+        {
+          "label": "Joystick y botones",
+          "ok": true
+        },
+        {
+          "label": "El joystick mueve al personaje",
+          "ok": true,
+          "detail": "2.40"
+        },
+        {
+          "label": "Aparece el botón «Entrar» cerca de una estación",
+          "ok": true
+        },
+        {
+          "label": "Tocar «Entrar» abre la estación",
+          "ok": true
+        },
+        {
+          "label": "Sin errores de JavaScript en la consola",
+          "ok": true,
+          "detail": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "Modo desarrollador: todas las actividades abren y responden",
+      "ok": true,
+      "ms": 61660,
+      "checks": [
+        {
+          "label": "Insignia de modo desarrollador en el menú",
+          "ok": true
+        },
+        {
+          "label": "Partida de prueba en almacenamiento separado",
+          "ok": true,
+          "detail": {
+            "key": "sinuquest.dev.v2",
+            "normal": 0,
+            "dev": 1
+          }
+        },
+        {
+          "label": "Todas las actividades del catálogo tienen implementación",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "label": "Panel de desarrollo visible",
+          "ok": true
+        },
+        {
+          "label": "Catálogo con todas las actividades",
+          "ok": true,
+          "detail": 42
+        },
+        {
+          "label": "Actividad «diagnostico» abre (0 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «comparacion» abre (3 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «escala» abre (3 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «organizacion» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «informacion» abre (2 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «ejes» abre (2 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «grafica» abre (2 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «intervalos» abre (6 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «extremosvar» abre (4 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «tasas» abre (3 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «trazador» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «exp1» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «exp2» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «exp3» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «exp4» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «exp5» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «explorar» abre (0 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «des1» abre (2 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «des2» abre (2 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «des3» abre (2 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «des4» abre (2 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «des5» abre (3 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «argumentacion» abre (3 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «explicacion» abre (0 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «verificacion» abre (0 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «informe» abre (0 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «mod1» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «mod2» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «mod3» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «mod4» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «mod5» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «tema1» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «tema2» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «tema3» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «tema4» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «tema5» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «tema6» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «tema7» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «tema8» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «lib-ordenar» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «lib-relacionar» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "Actividad «lib-completar» abre (1 tareas)",
+          "ok": true
+        },
+        {
+          "label": "El panel de desarrollo salta a una actividad",
+          "ok": true
+        },
+        {
+          "label": "Sin errores de JavaScript en la consola",
+          "ok": true,
+          "detail": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "Resolver actividades por la interfaz (correctas, errores, pistas y evidencias)",
+      "ok": true,
+      "ms": 6553,
+      "checks": [
+        {
+          "label": "Antes de responder no se muestra la solución",
+          "ok": true
+        },
+        {
+          "label": "Tasas e1 correcta al primer intento (punto decimal)",
+          "ok": true
+        },
+        {
+          "label": "Error típico (tasa = cambio) recibe retroalimentación específica, sin la respuesta",
+          "ok": true,
+          "detail": "Parece que escribiste el cambio total. La tasa media reparte ese cambio entre los días transcurridos."
+        },
+        {
+          "label": "Tasas e2 correcta en el reintento (coma decimal)",
+          "ok": true
+        },
+        {
+          "label": "Tasas e3 (comparar rapidez) correcta",
+          "ok": true
+        },
+        {
+          "label": "Evidencia: e1 primer intento, e2 un error + reintento, actividad completada",
+          "ok": true,
+          "detail": {
+            "status": "completed",
+            "e1": 1,
+            "e2": [
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "label": "Indicadores: no cuenta como primer intento global; 1 reintento",
+          "ok": true,
+          "detail": {
+            "completed": true,
+            "checks": 3,
+            "firstAttemptCorrect": false,
+            "wrong": 1,
+            "retries": 1,
+            "hints": 0,
+            "autonomous": false
+          }
+        },
+        {
+          "label": "La primera pista es una pregunta orientadora, sin el valor",
+          "ok": true,
+          "detail": "SINU-01 · PREGUNTA ORIENTADORA\n¿El nivel del martes es mayor o menor que el del lunes?"
+        },
+        {
+          "label": "Los seis tramos del puente quedan reparados",
+          "ok": true,
+          "detail": "0.4 0.5 -0.3 0.6 -0.4 -0.5"
+        },
+        {
+          "label": "La pista quedó registrada como ayuda",
+          "ok": true
+        },
+        {
+          "label": "Puente marcado como reparado en el progreso",
+          "ok": true
+        },
+        {
+          "label": "Desafío 1: el punto máximo se selecciona tocando la gráfica",
+          "ok": true
+        },
+        {
+          "label": "Confundir máximo con mayor incremento tiene retroalimentación propia",
+          "ok": true,
+          "detail": "Cuidado: el nivel máximo no es lo mismo que el mayor aumento entre dos días."
+        },
+        {
+          "label": "Desafío 1 completado (acepta la unidad escrita)",
+          "ok": true
+        },
+        {
+          "label": "El progreso persiste después de recargar",
+          "ok": true,
+          "detail": [
+            "completed",
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "label": "Sin errores de JavaScript en la consola",
+          "ok": true,
+          "detail": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "Evaluaciones, explicación e informe por la interfaz",
+      "ok": true,
+      "ms": 13260,
+      "checks": [
+        {
+          "label": "Durante el diagnóstico no hay corrección ni pistas entre retos",
+          "ok": true
+        },
+        {
+          "label": "Diagnóstico: resultado al final (4 de 5 con un error deliberado)",
+          "ok": true,
+          "detail": "BASE SINÚ · DIAGNÓSTICO\nDiagnóstico inicial\nDiagnóstico terminado: 4 de 5\n\nAhora sí puedes ver las soluciones. Este resu"
+        },
+        {
+          "label": "El diagnóstico no se puede repetir (única respuesta)",
+          "ok": true
+        },
+        {
+          "label": "Verificación final: 5 de 5 con la serie final",
+          "ok": true,
+          "detail": "MIRADOR DEL CONSENSO · EVALUACIÓN\nVerificación final\nVerificación final terminada: 5 de 5\n\nCompara con tu diagnóstico pa"
+        },
+        {
+          "label": "Comparación diagnóstico frente a verificación por habilidad",
+          "ok": true
+        },
+        {
+          "label": "Puntajes guardados (diagnóstico 4, verificación 5)",
+          "ok": true,
+          "detail": {
+            "d": 4,
+            "v": 5
+          }
+        },
+        {
+          "label": "Explicación: exige al menos dos evidencias",
+          "ok": true,
+          "detail": "Selecciona al menos dos evidencias concretas."
+        },
+        {
+          "label": "Explicación: exige un texto de al menos 40 caracteres",
+          "ok": true,
+          "detail": "Tu texto necesita al menos 40 caracteres: incluye tu respuesta y cómo la apoyan los datos."
+        },
+        {
+          "label": "Explicación: exige completar la autoevaluación",
+          "ok": true,
+          "detail": "Revisa la autoevaluación: responde cada uno de los cuatro puntos."
+        },
+        {
+          "label": "Explicación entregada con texto, evidencias y autoevaluación (sin calificación automática)",
+          "ok": true,
+          "detail": {
+            "st": "completed",
+            "chars": 108,
+            "ev": 2,
+            "self": [
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "label": "La rúbrica queda pendiente hasta que la puntúe el docente",
+          "ok": true
+        },
+        {
+          "label": "El informe del estudiante reúne evaluaciones y explicación",
+          "ok": true,
+          "detail": "MIRADOR DEL CONSENSO · EVALUACIÓN\nInforme científico\n\nTu informe reúne la evidencia de tu recorrido: diagnóstico y verif"
+        },
+        {
+          "label": "Informe entregado y registrado",
+          "ok": true
+        },
+        {
+          "label": "Sin errores de JavaScript en la consola",
+          "ok": true,
+          "detail": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "Panel docente e informe",
+      "ok": true,
+      "ms": 3815,
+      "checks": [
+        {
+          "label": "El panel docente lista la partida",
+          "ok": true
+        },
+        {
+          "label": "El informe docente incluye la rúbrica",
+          "ok": true,
+          "detail": "EVIDENCIAS DE APRENDIZAJE\nInforme docente · Eva\n Exportar JSON\n Exportar CSV\n Imprimir informe completo\nResumen\nEvaluaciones\nHabilidades\nActividades\nTextos y rú"
+        },
+        {
+          "label": "Sin errores de JavaScript en la consola",
+          "ok": true,
+          "detail": []
+        }
+      ],
+      "error": null
+    }
+  ]
+}

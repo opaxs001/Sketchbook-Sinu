@@ -1,3 +1,4 @@
+// Sketchbook v0.4 (MIT, © 2020 swift502), modificado para Sinú Quest: ayuda de controles en español.
 import * as THREE from 'three';
 import * as CANNON from 'cannon';
 import * as Utils from '../core/FunctionLibrary';
@@ -211,42 +212,14 @@ export class Helicopter extends Vehicle implements IControllable, IWorldEntity
 		super.inputReceiverInit();
 
 		this.world.updateControls([
-			{
-				keys: ['Shift'],
-				desc: 'Ascend'
-			},
-			{
-				keys: ['Space'],
-				desc: 'Descend'
-			},
-			{
-				keys: ['W', 'S'],
-				desc: 'Pitch'
-			},
-			{
-				keys: ['Q', 'E'],
-				desc: 'Yaw'
-			},
-			{
-				keys: ['A', 'D'],
-				desc: 'Roll'
-			},
-			{
-				keys: ['V'],
-				desc: 'View select'
-			},
-			{
-				keys: ['F'],
-				desc: 'Exit vehicle'
-			},
-			{
-				keys: ['Shift', '+', 'R'],
-				desc: 'Respawn'
-			},
-			{
-				keys: ['Shift', '+', 'C'],
-				desc: 'Free camera'
-			},
+			{ keys: ['Shift'], desc: 'Ascender' },
+			{ keys: ['Espacio'], desc: 'Descender' },
+			{ keys: ['W', 'S'], desc: 'Inclinar adelante / atrás' },
+			{ keys: ['Q', 'E'], desc: 'Girar' },
+			{ keys: ['A', 'D'], desc: 'Ladear' },
+			{ keys: ['V'], desc: 'Cambiar vista' },
+			{ keys: ['F'], desc: 'Bajar del helicóptero' },
+			{ keys: ['Shift', '+', 'R'], desc: 'Volver a la última estación' },
 		]);
 	}
 }

@@ -1,10 +1,11 @@
+// Sketchbook v0.4 (MIT, © 2020 swift502), modificado para Sinú Quest: import de lodash compatible con TS 5, límite vertical de la cámara (−35°) y ayuda de controles en español.
 import * as THREE from 'three';
 import * as Utils from './FunctionLibrary';
 import { World } from '../world/World';
 import { IInputReceiver } from '../interfaces/IInputReceiver';
 import { KeyBinding } from './KeyBinding';
 import { Character } from '../characters/Character';
-import _ = require('lodash');
+import * as _ from 'lodash';
 import { IUpdatable } from '../interfaces/IUpdatable';
 
 export class CameraOperator implements IInputReceiver, IUpdatable
@@ -82,7 +83,7 @@ export class CameraOperator implements IInputReceiver, IUpdatable
 		this.theta -= deltaX * (this.sensitivity.x / 2);
 		this.theta %= 360;
 		this.phi += deltaY * (this.sensitivity.y / 2);
-		this.phi = Math.min(85, Math.max(-85, this.phi));
+		this.phi = Math.min(85, Math.max(-35, this.phi));	// Sinú Quest: -35° evita mirar desde debajo del suelo
 	}
 
 	public update(timeScale: number): void
@@ -136,7 +137,7 @@ export class CameraOperator implements IInputReceiver, IUpdatable
 
 	public handleMouseWheel(event: WheelEvent, value: number): void
 	{
-		this.world.scrollTheTimeScale(value);
+		this.world.handleWheel(value);
 	}
 
 	public handleMouseButton(event: MouseEvent, code: string, pressed: boolean): void
@@ -165,22 +166,10 @@ export class CameraOperator implements IInputReceiver, IUpdatable
 		// this.world.dirLight.target = this.world.camera;
 
 		this.world.updateControls([
-			{
-				keys: ['W', 'S', 'A', 'D'],
-				desc: 'Move around'
-			},
-			{
-				keys: ['E', 'Q'],
-				desc: 'Move up / down'
-			},
-			{
-				keys: ['Shift'],
-				desc: 'Speed up'
-			},
-			{
-				keys: ['Shift', '+', 'C'],
-				desc: 'Exit free camera mode'
-			},
+			{ keys: ['W', 'S', 'A', 'D'], desc: 'Mover cámara libre' },
+			{ keys: ['E', 'Q'], desc: 'Subir / bajar' },
+			{ keys: ['Shift'], desc: 'Más rápido' },
+			{ keys: ['Shift', '+', 'C'], desc: 'Salir de cámara libre' },
 		]);
 	}
 

@@ -1,14 +1,15 @@
+// Sketchbook v0.4 (MIT, © 2020 swift502), modificado para Sinú Quest: sin sweetalert2; informa el progreso y los errores de carga a la interfaz de Sinú Quest.
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
 import { LoadingTrackerEntry } from './LoadingTrackerEntry';
 import { UIManager } from './UIManager';
 import { Scenario } from '../world/Scenario';
-import Swal from 'sweetalert2';
 import { World } from '../world/World';
 
 export class LoadingManager
 {
 	public firstLoad: boolean = true;
 	public onFinishedCallback: () => void;
+	public onErrorCallback: (path: string, error: any) => void;
 	
 	private world: World;
 	private gltfLoader: GLTFLoader;
@@ -20,8 +21,6 @@ export class LoadingManager
 		this.gltfLoader = new GLTFLoader();
 
 		this.world.setTimeScale(0);
-		UIManager.setUserInterfaceVisible(false);
-		UIManager.setLoadingScreenVisible(true);
 	}
 
 	public loadGLTF(path: string, onLoadingFinished: (gltf: any) => void): void
@@ -39,11 +38,13 @@ export class LoadingManager
 			if ( xhr.lengthComputable )
 			{
 				trackerEntry.progress = xhr.loaded / xhr.total;
+				if (this.world.onLoadingProgress) this.world.onLoadingProgress(this.getLoadingPercentage());
 			}
 		},
 		(error)  =>
 		{
 			console.error(error);
+			if (this.onErrorCallback) this.onErrorCallback(path, error);
 		});
 	}
 
@@ -68,10 +69,8 @@ export class LoadingManager
 			}
 			else
 			{
-				UIManager.setUserInterfaceVisible(true);
+				this.world.setTimeScale(1);
 			}
-
-			UIManager.setLoadingScreenVisible(false);
 		}
 	}
 
@@ -82,22 +81,13 @@ export class LoadingManager
 			this.onFinishedCallback = () =>
 			{
 				this.world.update(1, 1);
-	
-				Swal.fire({
-					title: scenario.descriptionTitle,
-					html: scenario.descriptionContent,
-					confirmButtonText: 'Play',
-					buttonsStyling: false,
-					onClose: () => {
-						this.world.setTimeScale(1);
-						UIManager.setUserInterfaceVisible(true);
-					}
-				});
+				this.world.setTimeScale(1);
+				UIManager.setUserInterfaceVisible(true);
 			};
 		}
 	}
 
-	private getLoadingPercentage(): number
+	public getLoadingPercentage(): number
 	{
 		let done = true;
 		let total = 0;
