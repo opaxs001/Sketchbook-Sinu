@@ -3,21 +3,21 @@
 > Documento generado automáticamente por `tools/validation-report.js` a partir de
 > `e2e-results.json` y `e2e-activities.json`. No editar a mano.
 
-- **Fecha:** 2026-11-29T17:38:53.332Z
+- **Fecha:** 2026-11-29T18:54:46.015Z
 - **Navegador:** Chromium 131 (headless, WebGL SwiftShader)
 - **Resultado:** 161 de 161 comprobaciones superadas.
 
 | Grupo | Comprobaciones | Duración |
 |---|---|---|
-| ✔ Menú de inicio, créditos, configuración y contenidos | 26/26 | 9.5 s |
-| ✔ Mundo 3D (perfil Medio): física, estaciones, diagnóstico, vehículos | 38/38 | 164.4 s |
-| ✔ Perfil Alto (sombras y materiales PBR) | 3/3 | 10.3 s |
-| ✔ Perfil Bajo (2D, sin WebGL) | 6/6 | 9.1 s |
-| ✔ Móvil/tableta: controles táctiles en 3D | 6/6 | 11.1 s |
-| ✔ Modo desarrollador: todas las actividades abren y responden | 49/49 | 61.0 s |
+| ✔ Menú de inicio, créditos, configuración y contenidos | 26/26 | 9.4 s |
+| ✔ Mundo 3D (perfil Medio): física, estaciones, diagnóstico, vehículos | 38/38 | 72.5 s |
+| ✔ Perfil Alto (sombras y materiales PBR) | 3/3 | 8.5 s |
+| ✔ Perfil Bajo (2D, sin WebGL) | 6/6 | 8.6 s |
+| ✔ Móvil/tableta: controles táctiles en 3D | 6/6 | 9.4 s |
+| ✔ Modo desarrollador: todas las actividades abren y responden | 49/49 | 61.7 s |
 | ✔ Resolver actividades por la interfaz (correctas, errores, pistas y evidencias) | 16/16 | 6.6 s |
 | ✔ Evaluaciones, explicación e informe por la interfaz | 14/14 | 13.3 s |
-| ✔ Panel docente e informe | 3/3 | 4.3 s |
+| ✔ Panel docente e informe | 3/3 | 3.8 s |
 
 ## ✔ Menú de inicio, créditos, configuración y contenidos
 
@@ -54,13 +54,13 @@
 
 | | Comprobación | Detalle medido |
 |---|---|---|
-| ✔ | El mundo 3D carga | 2298 ms |
+| ✔ | El mundo 3D carga | 2041 ms |
 | ✔ | HUD y minimapa visibles |  |
 | ✔ | Ayuda de controles visible |  |
 | ✔ | El personaje reposa sobre el terreno (no atraviesa el Trimesh) | {"y":1.969999976158142,"terreno":1.4} |
-| ✔ | W mueve al personaje (> 2 m) | 2.24 |
+| ✔ | W mueve al personaje (> 2 m) | 2.60 |
 | ✔ | Tras caminar sigue sobre el terreno | {"y":1.969999976158142,"terreno":1.4} |
-| ✔ | Espacio hace saltar al personaje | {"antes":1.969999976158142,"maximo":2.3725565252412757} |
+| ✔ | Espacio hace saltar al personaje | {"antes":1.969999976158142,"maximo":2.422856640723669} |
 | ✔ | Cerca del Muelle se detecta la estación |  |
 | ✔ | El aviso indica que está bloqueada |  |
 | ✔ | E en estación bloqueada explica qué falta | Muelle de las Coordenadas · bloqueada Para abrir Muelle de las Coordenadas completa primero: Base Sinú. Entendido |
@@ -72,23 +72,23 @@
 | ✔ | Diagnóstico muestra resultados solo al final: 5 de 5 | BASE SINÚ · DIAGNÓSTICO Diagnóstico inicial Diagnóstico terminado: 5 de 5 Ahora sí puedes ver las soluciones. Este resultado no es una n… |
 | ✔ | Diagnóstico registrado con 5 respuestas únicas | {"fin":true,"n":5} |
 | ✔ | Comparación desbloqueada tras el diagnóstico |  |
-| ✔ | Caer al río devuelve al personaje a la orilla | {"x":-17.59619013089794,"y":2.757892047340662,"z":49.31319718025655,"suspended":false,"mode":"foot","state":"br","overlay":false,"t":7.83… |
-| ✔ | El tablero del puente tiene colisión (el personaje se sostiene) | {"y":2.3438621332380754,"deckY":1.6} |
-| ✔ | El automóvil aparece junto al jugador sin salir despedido | {"d":7.214022069968816,"v":2.2141819247645156} |
+| ✔ | Caer al río devuelve al personaje a la orilla | {"x":-17.59619013089794,"y":2.3625816220751594,"z":49.31319718025655,"suspended":false,"mode":"foot","state":"br","overlay":false,"t":13.… |
+| ✔ | El tablero del puente tiene colisión (el personaje se sostiene) | {"y":2.17,"deckY":1.6} |
+| ✔ | El automóvil aparece junto al jugador sin salir despedido | {"d":7.246483819436384,"v":0.12754892385496036} |
 | ✔ | F sube al automóvil |  |
 | ✔ | Controles de conducción en la ayuda |  |
-| ✔ | El automóvil avanza con W (> 3 m) | 3.19 |
-| ✔ | El automóvil rueda sobre el terreno | {"y":1.57754491237657,"terreno":1.1683074390257857} |
+| ✔ | El automóvil avanza con W (> 3 m) | 4.07 |
+| ✔ | El automóvil rueda sobre el terreno | {"y":1.540057742357216,"terreno":1.1205969896247594} |
 | ✔ | F baja del automóvil |  |
 | ✔ | F sube al helicóptero |  |
-| ✔ | El helicóptero se eleva con Shift | {"y":6.530533265828013,"terreno":4.5} |
+| ✔ | El helicóptero se eleva con Shift | {"y":6.7297002537222035,"terreno":4.5} |
 | ✔ | M abre el mapa con viaje rápido |  |
 | ✔ | El viaje rápido baja del helicóptero y lleva a la Base |  |
 | ✔ | El helicóptero vuelve a su helipuerto | 0.00 |
 | ✔ | Tras el viaje rápido el personaje responde a los controles |  |
 | ✔ | P abre «Mi avance» |  |
 | ✔ | Esc abre el menú de pausa |  |
-| ✔ | Rendimiento medido (WebGL por software, referencia) | 5.5 fps |
+| ✔ | Rendimiento medido (WebGL por software, referencia) | 11.0 fps |
 | ✔ | Tras recargar, «Continuar partida» está disponible |  |
 | ✔ | La partida continúa con el diagnóstico guardado |  |
 | ✔ | Sin errores de JavaScript en la consola |  |
@@ -118,7 +118,7 @@
 |---|---|---|
 | ✔ | Capa táctil visible |  |
 | ✔ | Joystick y botones |  |
-| ✔ | El joystick mueve al personaje | 2.02 |
+| ✔ | El joystick mueve al personaje | 2.40 |
 | ✔ | Aparece el botón «Entrar» cerca de una estación |  |
 | ✔ | Tocar «Entrar» abre la estación |  |
 | ✔ | Sin errores de JavaScript en la consola |  |

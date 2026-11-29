@@ -140,7 +140,7 @@ export class World
 		this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
 		this.renderer.toneMappingExposure = 1.0;
 		this.renderer.shadowMap.enabled = high;
-		this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+		this.renderer.shadowMap.type = THREE.PCFShadowMap;	// PCFSoft es mucho más costoso en GPU integradas
 
 		this.generateHTML();
 
@@ -238,6 +238,14 @@ export class World
 
 	// Update
 	// Handles all logic updates.
+	/** Cambia la resolución interna (pixel ratio) y reajusta composer y FXAA. */
+	public setRenderScale(pixelRatio: number): void
+	{
+		if (Math.abs(this.renderer.getPixelRatio() - pixelRatio) < 0.01) return;
+		this.renderer.setPixelRatio(pixelRatio);
+		this.resizeHandler();
+	}
+
 	public update(timeStep: number, unscaledTimeStep: number): void
 	{
 		this.updatePhysics(timeStep);
@@ -257,7 +265,8 @@ export class World
 	public updatePhysics(timeStep: number): void
 	{
 		// Step the physics world
-		this.physicsWorld.step(this.physicsFrameTime, timeStep);
+		// Máximo 3 subpasos: evita la «espiral de la muerte» en equipos lentos.
+		this.physicsWorld.step(this.physicsFrameTime, timeStep, 3);
 
 		this.characters.forEach((char) => {
 			if (this.isOutOfBounds(char.characterCapsule.body.position))
@@ -325,7 +334,7 @@ export class World
 		// Getting timeStep
 		let unscaledTimeStep = (this.requestDelta + this.renderDelta + this.logicDelta) ;
 		let timeStep = unscaledTimeStep * this.params.Time_Scale;
-		timeStep = Math.min(timeStep, 1 / 30);    // min 30 fps
+		timeStep = Math.min(timeStep, 1 / 20);    // por debajo de 20 fps el juego se ralentiza en vez de saltar
 
 		// Logic
 		world.update(timeStep, unscaledTimeStep);

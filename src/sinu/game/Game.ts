@@ -79,6 +79,7 @@ export class Game implements GameContext, StationPanelHost
 	private fsHandler: () => void;
 	private lastMode: ControlMode = 'loading';
 	private distTimer = 0;
+	private mapTimer = 0;
 	private nearShownFor: string | null = null;
 	private disposed = false;
 
@@ -304,6 +305,11 @@ export class Game implements GameContext, StationPanelHost
 			this.assistant.say('¡Al agua no! El río es para medirlo, no para nadarlo. Te devolví a la orilla.', { priority: 'normal' });
 		};
 		river.onFrame = (dt) => this.frame(dt);
+		river.onSlow = () =>
+		{
+			const next = this.settings.quality === 'high' ? 'Medio' : 'Bajo (2D)';
+			this.assistant.say(`Tu equipo va algo lento con este perfil gráfico. Si lo notas pesado, cambia a ${next} en Configuración: tu progreso se conserva.`, { priority: 'normal' });
+		};
 		const watchdog = setTimeout(() =>
 		{
 			if (river.ready || this.disposed) return;
@@ -361,7 +367,9 @@ export class Game implements GameContext, StationPanelHost
 			if (mode === 'heli' && !this.profile.flags.heliTip) { this.profile.flags.heliTip = true; this.assistant.say('Desde el aire se ve todo el valle. Aterriza cerca de una estación y bájate con F para entrar.', { priority: 'normal' }); }
 		}
 		const pos = r.playerPosition();
-		if (this.hud && this.hud.minimap) this.hud.minimap.draw(pos.x, pos.z, r.heading());
+		// Minimapa a ~20 Hz: redibujar el canvas 2D en cada cuadro es caro en móviles.
+		this.mapTimer -= dt;
+		if (this.mapTimer <= 0 && this.hud && this.hud.minimap) { this.mapTimer = 0.05; this.hud.minimap.draw(pos.x, pos.z, r.heading()); }
 		this.distTimer -= dt;
 		if (this.distTimer <= 0 && this.hud)
 		{

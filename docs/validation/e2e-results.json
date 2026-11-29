@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29T17:38:53.332Z",
+  "date": "2026-11-29T18:54:46.015Z",
   "browser": "Chromium 131 (headless, WebGL SwiftShader)",
   "ok": true,
   "total": 161,
@@ -8,7 +8,7 @@
     {
       "name": "Menú de inicio, créditos, configuración y contenidos",
       "ok": true,
-      "ms": 9492,
+      "ms": 9392,
       "checks": [
         {
           "label": "Botón #menu-start presente",
@@ -122,12 +122,12 @@
     {
       "name": "Mundo 3D (perfil Medio): física, estaciones, diagnóstico, vehículos",
       "ok": true,
-      "ms": 164415,
+      "ms": 72513,
       "checks": [
         {
           "label": "El mundo 3D carga",
           "ok": true,
-          "detail": "2298 ms"
+          "detail": "2041 ms"
         },
         {
           "label": "HUD y minimapa visibles",
@@ -148,7 +148,7 @@
         {
           "label": "W mueve al personaje (> 2 m)",
           "ok": true,
-          "detail": "2.24"
+          "detail": "2.60"
         },
         {
           "label": "Tras caminar sigue sobre el terreno",
@@ -163,7 +163,7 @@
           "ok": true,
           "detail": {
             "antes": 1.969999976158142,
-            "maximo": 2.3725565252412757
+            "maximo": 2.422856640723669
           }
         },
         {
@@ -221,28 +221,28 @@
           "ok": true,
           "detail": {
             "x": -17.59619013089794,
-            "y": 2.757892047340662,
+            "y": 2.3625816220751594,
             "z": 49.31319718025655,
             "suspended": false,
             "mode": "foot",
             "state": "br",
             "overlay": false,
-            "t": 7.834599999999607,
+            "t": 13.807099999997924,
             "ts": 1,
             "tst": 1,
             "phys": true,
             "inWorld": true,
             "hidden": false,
             "ready": true,
-            "dt": 1.2666666666666622,
-            "wall": 3.705
+            "dt": 1.6686333333341317,
+            "wall": 1.611
           }
         },
         {
           "label": "El tablero del puente tiene colisión (el personaje se sostiene)",
           "ok": true,
           "detail": {
-            "y": 2.3438621332380754,
+            "y": 2.17,
             "deckY": 1.6
           }
         },
@@ -250,8 +250,8 @@
           "label": "El automóvil aparece junto al jugador sin salir despedido",
           "ok": true,
           "detail": {
-            "d": 7.214022069968816,
-            "v": 2.2141819247645156
+            "d": 7.246483819436384,
+            "v": 0.12754892385496036
           }
         },
         {
@@ -265,14 +265,14 @@
         {
           "label": "El automóvil avanza con W (> 3 m)",
           "ok": true,
-          "detail": "3.19"
+          "detail": "4.07"
         },
         {
           "label": "El automóvil rueda sobre el terreno",
           "ok": true,
           "detail": {
-            "y": 1.57754491237657,
-            "terreno": 1.1683074390257857
+            "y": 1.540057742357216,
+            "terreno": 1.1205969896247594
           }
         },
         {
@@ -287,7 +287,7 @@
           "label": "El helicóptero se eleva con Shift",
           "ok": true,
           "detail": {
-            "y": 6.530533265828013,
+            "y": 6.7297002537222035,
             "terreno": 4.5
           }
         },
@@ -319,7 +319,7 @@
         {
           "label": "Rendimiento medido (WebGL por software, referencia)",
           "ok": true,
-          "detail": "5.5 fps"
+          "detail": "11.0 fps"
         },
         {
           "label": "Tras recargar, «Continuar partida» está disponible",
@@ -340,7 +340,7 @@
     {
       "name": "Perfil Alto (sombras y materiales PBR)",
       "ok": true,
-      "ms": 10254,
+      "ms": 8481,
       "checks": [
         {
           "label": "El mundo 3D (Alto) carga",
@@ -361,7 +361,7 @@
     {
       "name": "Perfil Bajo (2D, sin WebGL)",
       "ok": true,
-      "ms": 9148,
+      "ms": 8619,
       "checks": [
         {
           "label": "Se muestra el mapa 2D",
@@ -394,7 +394,7 @@
     {
       "name": "Móvil/tableta: controles táctiles en 3D",
       "ok": true,
-      "ms": 11134,
+      "ms": 9352,
       "checks": [
         {
           "label": "Capa táctil visible",
@@ -407,7 +407,7 @@
         {
           "label": "El joystick mueve al personaje",
           "ok": true,
-          "detail": "2.02"
+          "detail": "2.40"
         },
         {
           "label": "Aparece el botón «Entrar» cerca de una estación",
@@ -428,7 +428,7 @@
     {
       "name": "Modo desarrollador: todas las actividades abren y responden",
       "ok": true,
-      "ms": 61031,
+      "ms": 61660,
       "checks": [
         {
           "label": "Insignia de modo desarrollador en el menú",
@@ -640,7 +640,7 @@
     {
       "name": "Resolver actividades por la interfaz (correctas, errores, pistas y evidencias)",
       "ok": true,
-      "ms": 6592,
+      "ms": 6553,
       "checks": [
         {
           "label": "Antes de responder no se muestra la solución",
@@ -739,7 +739,7 @@
     {
       "name": "Evaluaciones, explicación e informe por la interfaz",
       "ok": true,
-      "ms": 13335,
+      "ms": 13260,
       "checks": [
         {
           "label": "Durante el diagnóstico no hay corrección ni pistas entre retos",
@@ -825,7 +825,7 @@
     {
       "name": "Panel docente e informe",
       "ok": true,
-      "ms": 4254,
+      "ms": 3815,
       "checks": [
         {
           "label": "El panel docente lista la partida",

@@ -96,8 +96,8 @@ export class Sky extends THREE.Object3D implements IUpdatable
 			fov: 80,
 			far: high ? 250 : 120,	// maxFar
 			lightIntensity: 2.5,
-			cascades: high ? 3 : 1,
-			shadowMapSize: high ? 2048 : 512,
+			cascades: high ? 2 : 1,
+			shadowMapSize: high ? 1024 : 512,
 			camera: world.camera,
 			parent: world.graphicsWorld,
 			mode: 'custom',

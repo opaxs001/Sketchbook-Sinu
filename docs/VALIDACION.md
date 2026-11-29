@@ -113,11 +113,57 @@ cámara y de vehículos descritos en la sección 5.
 |---|---|---|
 | Paquete JavaScript | 1,39 MB minificado (fuentes incluidas) | Un solo archivo; los modelos .glb pesan 2,3 MB |
 | Carga del mundo 3D (servidor local) | ≈ 2,2 s | Medida en la prueba |
-| Fotogramas, perfil Medio | 6 fps | **Solo referencia**: renderizado por software (SwiftShader) sin GPU. No representa un equipo real |
+| Fotogramas, perfil Medio | ≈ 9 fps | **Solo referencia**: renderizado por software (SwiftShader) sin GPU. No representa un equipo real |
 
-El paso de simulación se limita a 1/30 s. Con menos de 30 fps el juego se ve más lento en
+### 6.1 Corrección de rendimiento (informe de «lag» en PC y celulares)
+
+Tras la primera entrega se informó que el juego iba muy lento en PC y en celulares. Se perfiló
+el mundo 3D caminando 8 s con una sonda (tiempo por subsistema y perfil de CPU con Chrome
+DevTools Protocol) y se encontró la causa principal en la física, no en los gráficos:
+
+- **Colisión con el terreno.** El octree de cannon.js funciona mal con un terreno casi plano:
+  cada consulta de la cápsula del personaje o del automóvil devolvía **966 triángulos**, en
+  varios subpasos por cuadro. Como el terreno es una cuadrícula regular, la consulta se
+  resuelve ahora directamente por celdas y devuelve **4 triángulos**. El mismo atajo sirve a
+  los rayos de las ruedas, de los pies y de la cámara.
+- **Subpasos.** Máximo 3 subpasos de física por cuadro (antes, el valor por defecto de cannon,
+  10). El límite del paso pasa de 1/30 s a 1/20 s, así que el juego se ralentiza solo por
+  debajo de 20 fps.
+- **Resolución adaptativa.** En ventanas de 1 s se miden los fps. Por debajo de 45 fps se
+  baja la resolución interna, hasta el 50 % en Medio y el 70 % en Alto; cuando sobra
+  rendimiento, vuelve a subir. Si aun al mínimo no llega a 24 fps, SINU-01 sugiere (una vez)
+  cambiar de perfil. El panel de desarrollo muestra los fps y la escala.
+- **Vegetación.** Los árboles y la caña flecha (instanciados) se reparten en bloques de 80 m
+  con su esfera envolvente. three.js 0.113 desactiva el descarte por cámara en `InstancedMesh`,
+  así que antes se dibujaban todas las instancias en cada cuadro y en cada cascada de sombra.
+  Además, los bloques que la niebla cubre por completo se ocultan.
+- **Sombras (Alto).** 2 cascadas de 1024 px (antes 3 de 2048), `PCFShadowMap` en lugar de
+  `PCFSoftShadowMap` y resolución máxima ×1,5 (antes ×1,75).
+- **Minimapa.** Se redibuja a 20 Hz en lugar de en cada cuadro.
+
+Medidas en el mismo entorno (SwiftShader, 1280×800). Los valores absolutos no representan
+una GPU real; sirve la comparación:
+
+| Medida | Antes | Después |
+|---|---|---|
+| Física por cuadro, perfil Medio (CPU) | ≈ 69 ms | ≈ 3 ms |
+| Triángulos por consulta de colisión con el terreno | 966 | 4 |
+| Fotogramas, perfil Medio | 4,4 fps | ≈ 9 fps (6 fps a resolución fija) |
+| Fotogramas, perfil Alto | 1,6 fps | ≈ 2,9 fps |
+| Triángulos de vegetación dibujados en el punto de inicio (Medio) | ≈ 36 000 | ≈ 8 000 |
+
+Las capturas del perfil Medio en `docs/validation/screenshots/` se ven pixeladas porque, sin
+GPU, la resolución adaptativa baja al 50 %. En un equipo que alcance 45 fps se mantiene la
+resolución completa.
+
+Con 69 ms de física por cuadro, el juego no podía pasar de unos 14 fps en este entorno aunque
+la GPU fuera infinitamente rápida. Eso explica que fuera lento también en equipos con buena
+tarjeta gráfica. Ahora la física es una fracción pequeña del cuadro y el hilo principal pasa
+la mayor parte del tiempo esperando a la GPU.
+
+El paso de simulación se limita a 1/20 s. Con menos de 20 fps el juego se ve más lento en
 lugar de saltar, para que los cuerpos no atraviesen el terreno. Por eso, en las pruebas sin
-GPU el tiempo de juego avanza a ¼ de la velocidad real, y las pruebas esperan condiciones (no
+GPU el tiempo de juego avanza más despacio que el real, y las pruebas esperan condiciones (no
 tiempos fijos).
 
 ## 7. Limitaciones conocidas
@@ -126,8 +172,10 @@ tiempos fijos).
   probaron con emulación de Chromium. No se probó en Safari (iOS/iPadOS), Firefox ni equipos
   reales. Recomendación: una sesión piloto con los dispositivos del aula antes de usarlo con
   un grupo completo.
-- **L2. Rendimiento real sin medir.** Los perfiles Alto y Medio no se midieron con GPU. Si un
-  equipo va lento, el perfil Bajo (2D) ofrece todas las actividades.
+- **L2. Rendimiento real sin medir con GPU.** El cuello de botella principal (física, §6.1) se
+  corrigió y se midió en CPU, pero los fps de Alto y Medio no se midieron en equipos con GPU ni
+  en celulares reales. La resolución adaptativa compensa los equipos lentos. Si aun así va
+  lento, SINU-01 lo sugiere y el perfil Bajo (2D) ofrece todas las actividades.
 - **L3. La narración depende del navegador.** La voz usa la síntesis del sistema. Si no hay una
   voz en español, el navegador usa otra o no habla; los subtítulos siempre funcionan. El
   navegador de pruebas no tiene voces, así que la narración no se verificó de forma audible.

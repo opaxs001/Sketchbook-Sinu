@@ -66,6 +66,10 @@ export class RiverWorld
 	public onSplash: () => void;
 	public onControls: (rows: ControlRow[]) => void;
 	public onFrame: (dt: number) => void;
+	public onSlow: (fps: number) => void;
+	private vegChunks: { mesh: THREE.InstancedMesh, sphere: THREE.Sphere }[] = [];
+	private vegTimer = 0;
+	private perf = { last: 0, t0: 0, frames: 0, fps: 0, up: 0, slow: 0 };
 	public onError: (msg: string) => void;
 	public near: StationId | null = null;
 	public lastStation: StationId;
@@ -94,7 +98,7 @@ export class RiverWorld
 		const respawn = new THREE.Vector3(PLAYER_SPAWN.x, terrainHeight(PLAYER_SPAWN.x, PLAYER_SPAWN.z) + 2, PLAYER_SPAWN.z);
 		this.world = new World(undefined, {
 			quality: opts.quality, dev: opts.dev, container: opts.container, assetsPath: opts.assetsPath,
-			pixelRatioCap: this.high ? 1.75 : 1, characterCameraRadius: 2.4,
+			pixelRatioCap: this.high ? 1.5 : 1, characterCameraRadius: 2.4,
 			bounds: { minX: -WORLD_HALF + 2, maxX: WORLD_HALF - 2, minZ: -WORLD_HALF + 2, maxZ: WORLD_HALF - 2, minY: -12, respawn },
 		});
 		const w = this.world;
@@ -236,8 +240,35 @@ export class RiverWorld
 
 		// Física: malla de triángulos de 4 m (cannon solo resuelve esfera-trimesh, suficiente para
 		// la cápsula del personaje y las ruedas por rayos de los vehículos).
-		const phys = this.gridGeometry(4, false);
+		const PHYS_STEP = 4;
+		const phys = this.gridGeometry(PHYS_STEP, false);
 		const shape = new (CANNON as any).Trimesh(Array.from(phys.pos), phys.idx);
+		// Rendimiento: el octree de cannon funciona mal con un terreno casi plano. Los triángulos
+		// que cruzan los planos de división (sobre todo en altura) quedan en los nodos superiores
+		// y cada consulta devolvía ~1000 triángulos; además recorre todos los nodos. Como la malla
+		// es una cuadrícula regular, la consulta se resuelve directamente por celdas
+		// (2 triángulos por celda, en el orden de gridGeometry). Sirve tanto para las colisiones
+		// esfera-trimesh como para los rayos (ruedas, pies del personaje, cámara).
+		const cells = Math.round((2 * WORLD_HALF) / PHYS_STEP);
+		const inv = 1 / PHYS_STEP;
+		shape.tree.aabbQuery = (aabb: any, result: number[]): number[] =>
+		{
+			const l = aabb.lowerBound, u = aabb.upperBound;
+			let i0 = Math.floor((l.x + WORLD_HALF) * inv), i1 = Math.floor((u.x + WORLD_HALF) * inv);
+			let j0 = Math.floor((l.z + WORLD_HALF) * inv), j1 = Math.floor((u.z + WORLD_HALF) * inv);
+			if (i1 < 0 || j1 < 0 || i0 >= cells || j0 >= cells) return result;
+			if (i0 < 0) i0 = 0; if (j0 < 0) j0 = 0;
+			if (i1 >= cells) i1 = cells - 1; if (j1 >= cells) j1 = cells - 1;
+			for (let j = j0; j <= j1; j++)
+			{
+				for (let i = i0; i <= i1; i++)
+				{
+					const tri = (j * cells + i) * 2;
+					result.push(tri, tri + 1);
+				}
+			}
+			return result;
+		};
 		const body = new CANNON.Body({ mass: 0, shape });
 		const tm = new CANNON.Material('terrain');
 		tm.friction = 0.3;
@@ -679,13 +710,7 @@ export class RiverWorld
 		{
 			const list: THREE.Matrix4[] = kinds[k];
 			if (!list.length) continue;
-			const im = new THREE.InstancedMesh(geos[k], vm, list.length);
-			list.forEach((m, i) => im.setMatrixAt(i, m));
-			im.instanceMatrix.needsUpdate = true;
-			im.castShadow = this.high;
-			im.receiveShadow = false;
-			im.frustumCulled = false;
-			this.world.graphicsWorld.add(im);
+			this.addInstancedChunks(geos[k], vm, list, this.high);
 		}
 
 		// Caña flecha en las orillas (fibra con la que se teje el sombrero vueltiao)
@@ -703,11 +728,59 @@ export class RiverWorld
 			reeds.push(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd() * 6.28), new THREE.Vector3(s, s, s)));
 		}
 		const reedGeo = this.reedGeo();
-		const rim = new THREE.InstancedMesh(reedGeo, vm, reeds.length);
-		reeds.forEach((m, i) => rim.setMatrixAt(i, m));
-		rim.instanceMatrix.needsUpdate = true;
-		rim.frustumCulled = false;
-		this.world.graphicsWorld.add(rim);
+		this.addInstancedChunks(reedGeo, vm, reeds, false);
+	}
+
+	/**
+	 * Rendimiento: reparte las instancias en bloques de 80 m, cada uno con su propia esfera
+	 * envolvente (los atributos de la geometría se comparten en GPU). Así three.js descarta los
+	 * bloques fuera de cámara —también en las pasadas de sombra— y tick() oculta los que
+	 * quedan más allá de la niebla. Antes se dibujaban todas las instancias en cada cuadro.
+	 */
+	private addInstancedChunks(geo: THREE.BufferGeometry, mat: THREE.Material, matrices: THREE.Matrix4[], castShadow: boolean): void
+	{
+		const CH = 80;
+		geo.computeBoundingSphere();
+		const geoR = geo.boundingSphere.radius + geo.boundingSphere.center.length();
+		const groups = new Map<string, THREE.Matrix4[]>();
+		const p = new THREE.Vector3();
+		for (const m of matrices)
+		{
+			p.setFromMatrixPosition(m);
+			const key = Math.floor((p.x + WORLD_HALF) / CH) + ',' + Math.floor((p.z + WORLD_HALF) / CH);
+			if (!groups.has(key)) groups.set(key, []);
+			groups.get(key).push(m);
+		}
+		groups.forEach((list) =>
+		{
+			const g = new THREE.BufferGeometry();
+			for (const name of Object.keys(geo.attributes)) g.setAttribute(name, geo.attributes[name]);
+			if (geo.index) g.setIndex(geo.index);
+			const box = new THREE.Box3();
+			const s = new THREE.Vector3();
+			let maxScale = 1;
+			for (const m of list) { p.setFromMatrixPosition(m); box.expandByPoint(p); s.setFromMatrixScale(m); maxScale = Math.max(maxScale, s.x, s.y, s.z); }
+			const sphere = new THREE.Sphere();
+			box.getBoundingSphere(sphere);
+			sphere.radius += geoR * maxScale;
+			g.boundingSphere = sphere;
+			const im = new THREE.InstancedMesh(g, mat, list.length);
+			list.forEach((m, i) => im.setMatrixAt(i, m));
+			im.instanceMatrix.needsUpdate = true;
+			im.castShadow = castShadow;
+			im.receiveShadow = false;
+			im.frustumCulled = true;	// three 0.113 lo desactiva por defecto en InstancedMesh
+			this.world.graphicsWorld.add(im);
+			this.vegChunks.push({ mesh: im, sphere });
+		});
+	}
+
+	/** Oculta los bloques de vegetación que la niebla ya cubre por completo. */
+	private cullVegetation(): void
+	{
+		const cam = this.world.camera.position;
+		const far = (this.world.graphicsWorld.fog as THREE.Fog).far;
+		for (const c of this.vegChunks) c.mesh.visible = c.sphere.distanceToPoint(cam) < far;
 	}
 
 	private colored(geo: THREE.BufferGeometry, color: number, jitter = 0.06, seed = 1): THREE.BufferGeometry
@@ -1083,9 +1156,45 @@ export class RiverWorld
 	/* Bucle                                                               */
 	/* ------------------------------------------------------------------ */
 
+	/**
+	 * Resolución adaptativa: mide los fps reales en ventanas de 1 s y baja el pixel ratio
+	 * (hasta 50 % en Medio, 70 % en Alto) cuando el equipo no alcanza ~45 fps; lo vuelve a
+	 * subir cuando sobra rendimiento. Si aun al mínimo no llega a 24 fps, avisa una vez.
+	 */
+	private adaptResolution(): void
+	{
+		const now = performance.now();
+		const p = this.perf;
+		if (p.last === 0 || now - p.last > 2500) { p.last = now; p.t0 = now; p.frames = 0; return; }	// tras una pausa
+		p.last = now;
+		p.frames++;
+		const span = now - p.t0;
+		if (span < 1000) return;
+		const fps = (p.frames * 1000) / span;
+		p.fps = fps; p.t0 = now; p.frames = 0;
+		const maxPR = Math.min(window.devicePixelRatio || 1, this.high ? 1.5 : 1);
+		const minPR = Math.min(maxPR, this.high ? 0.7 : 0.5);
+		let pr = this.world.renderer.getPixelRatio();
+		if (fps < 45 && pr > minPR + 0.01) { pr = Math.max(minPR, pr * 0.85); p.up = 0; }
+		else if (fps > 56 && pr < maxPR - 0.01) { if (++p.up >= 3) { pr = Math.min(maxPR, pr * 1.1); p.up = 0; } }
+		else p.up = 0;
+		this.world.setRenderScale(pr);
+		if (pr <= minPR + 0.01 && fps < 24) { if (++p.slow === 6 && this.onSlow) this.onSlow(fps); }
+		else p.slow = 0;
+	}
+
+	/** Estado del rendimiento (para pruebas y el panel de desarrollo). */
+	public perfInfo(): { fps: number, pixelRatio: number }
+	{
+		return { fps: Math.round(this.perf.fps * 10) / 10, pixelRatio: Math.round(this.world.renderer.getPixelRatio() * 100) / 100 };
+	}
+
 	private tick(dt: number): void
 	{
 		this.time += dt;
+		this.adaptResolution();
+		this.vegTimer -= dt;
+		if (this.vegTimer <= 0) { this.vegTimer = 0.25; this.cullVegetation(); }
 		// Freno de estacionamiento: un automóvil sin conductor no rueda cuesta abajo.
 		if (this.car)
 		{

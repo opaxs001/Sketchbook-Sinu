@@ -66,7 +66,8 @@ El perfil **Bajo** (2D) no necesita WebGL y funciona en equipos modestos.
 ## Perfiles gráficos
 
 Los tres perfiles comparten la misma partida. Se pueden cambiar en cualquier momento desde
-Configuración.
+Configuración. En Alto y Medio la resolución se ajusta sola según los fps del equipo, y si
+aun así va lento, SINU-01 sugiere cambiar de perfil.
 
 | Perfil | Qué dibuja | Para qué equipos |
 |---|---|---|

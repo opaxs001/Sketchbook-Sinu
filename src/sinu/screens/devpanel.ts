@@ -100,7 +100,7 @@ export class DevPanel
 		const pressed = recv && recv.actions ? Object.keys(recv.actions).filter((k) => recv.actions[k].isPressed) : [];
 		this.keysBox.textContent = pressed.length ? pressed.join(' · ') : '(ninguna)';
 		const p = r.playerPosition();
-		this.info.textContent = `modo ${r.mode} · x ${p.x.toFixed(1)} y ${p.y.toFixed(1)} z ${p.z.toFixed(1)} · cerca: ${r.near || '—'}`;
+		this.info.textContent = `modo ${r.mode} · x ${p.x.toFixed(1)} y ${p.y.toFixed(1)} z ${p.z.toFixed(1)} · cerca: ${r.near || '—'} · ${r.perfInfo().fps} fps · resolución ×${r.perfInfo().pixelRatio}`;
 	}
 
 	public dispose(): void { this.el.remove(); }

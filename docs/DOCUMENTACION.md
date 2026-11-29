@@ -229,8 +229,12 @@ se obtiene con `git diff 0cbaf02 -- src/ts`.
   - El terreno es un `CANNON.Trimesh` generado a partir de la misma función de altura que usa
     el mapa 2D (`data/layout.ts`). cannon.js no tiene colisión de esfera contra *Heightfield*.
   - El puente, el muelle y los objetos son cajas estáticas.
-  - El paso de tiempo se limita a 1/30 s para evitar que los cuerpos atraviesen el terreno con
-    pocos fps.
+  - La consulta de triángulos del terreno no usa el octree de cannon (devolvía ~1000
+    triángulos por consulta en un terreno casi plano). Se resuelve por celdas de la cuadrícula
+    y devuelve 4 triángulos (`buildTerrain`).
+  - El paso de tiempo se limita a 1/20 s, con un máximo de 3 subpasos de física por cuadro.
+    Así se evita que los cuerpos atraviesen el terreno con pocos fps y que la física se
+    acumule en equipos lentos.
   - Los límites del mundo devuelven al jugador al punto de inicio.
 - **Personaje:** el *boxman* de Sketchbook con su máquina de estados completa (caminar,
   correr, saltar, caer, subir y bajar de vehículos).
@@ -250,8 +254,14 @@ se obtiene con `git diff 0cbaf02 -- src/ts`.
   controles táctiles, se deshabilita mientras hay paneles abiertos y suelta las teclas al
   perder el foco de la ventana.
 - **Perfiles:**
-  - **Alto:** `MeshStandardMaterial`, sombras en cascada (three-csm), FXAA, cuadrícula de
-    terreno de 2 m y más vegetación.
-  - **Medio:** `MeshLambertMaterial`, sin sombras dinámicas, cuadrícula de 4 m y resolución
-    limitada.
+  - **Alto:** `MeshStandardMaterial`, sombras en cascada (three-csm, 2 cascadas de 1024 px,
+    PCF), FXAA, cuadrícula de terreno de 2 m y más vegetación. Resolución entre ×0,7 y ×1,5.
+  - **Medio:** `MeshLambertMaterial`, sin sombras dinámicas, cuadrícula de 4 m. Resolución
+    entre ×0,5 y ×1.
+  - **Resolución adaptativa (Alto y Medio):** cada segundo se miden los fps. La resolución
+    baja con menos de 45 fps y sube con más de 56. Si al mínimo sigue por debajo de 24 fps,
+    SINU-01 sugiere cambiar de perfil.
+  - **Vegetación instanciada en bloques de 80 m** con esfera envolvente propia, para que se
+    descarten los bloques fuera de cámara (también en las sombras) y los cubiertos por la
+    niebla.
   - **Bajo:** no crea ningún `World` ni contexto WebGL.
