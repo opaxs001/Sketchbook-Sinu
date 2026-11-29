@@ -20,6 +20,11 @@
 <body>
 	<div id="boot" role="status">Sinú Quest<small>Cargando…</small></div>
 	<noscript><p style="color:#fff;padding:2em">Sinú Quest necesita JavaScript activado.</p></noscript>
-	<script src="js/sinuquest.js"></script>
+	<script>
+		// Si el paquete del juego no llega (p. ej. el servidor publica la carpeta equivocada), se avisa en vez de quedarse en «Cargando…».
+		function sinuBootError(msg) { var b = document.getElementById('boot'); if (b) b.innerHTML = 'Sinú Quest<small>' + msg + '</small>'; }
+		setTimeout(function () { if (document.getElementById('boot') && !window.sinu) sinuBootError('No se pudo iniciar el juego. Recarga la página; si persiste, revisa que se haya publicado la carpeta <b>dist</b> (npm run build).'); }, 20000);
+	</script>
+	<script src="js/sinuquest.js" onerror="sinuBootError('No se encontró js/sinuquest.js. Publica la carpeta dist generada por npm run build.')"></script>
 </body>
 </html>
