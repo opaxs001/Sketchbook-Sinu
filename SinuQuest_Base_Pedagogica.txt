@@ -1,0 +1,431 @@
+SINÚ QUEST
+
+La ruta de los datos
+
+Especificación pedagógica para la nueva implementación
+
+Matemáticas · Grado décimo · Documento de referencia para desarrollo y revisión docente. Basado en las actividades y datos de Sinú Quest V7.1 Fusion. No prescribe mapa, escenarios, interfaces, mecánicas de desplazamiento ni tecnología de implementación.
+
+Propósito de aprendizaje
+
+Interpretar registros simulados del nivel del río Sinú; organizar y representar información, calcular e interpretar variaciones y tasas medias, reconocer extremos, experimentar con series y formular conclusiones sustentadas en evidencia. La profundización permite estudiar funciones y evaluar modelos matemáticos sin confundirlos con mediciones reales.
+
+Secuencia didáctica
+
+Diagnóstico inicial sin ayudas; enseñanza guiada y práctica; experimentación con predicción; aplicación de conocimientos; argumentación y evaluación final equivalente; profundización opcional. La forma concreta de presentar las tareas puede cambiar, siempre que se conserve su exigencia cognitiva.
+
+Inventario de cobertura
+
+Bloque | Unidades de referencia
+
+Diagnóstico, Base Sinú | 5 retos diagnósticos; 4 actividades posteriores.
+
+Coordenadas y variaciones | 2 actividades de coordenadas; 3 de variaciones, con trazador transversal.
+
+Experimentación y aplicación | 5 experimentos; 5 desafíos de calibración.
+
+Evaluación | Argumentación guiada, explicación propia, 5 retos finales e informe.
+
+Modelación opcional | 5 niveles; 5 predicciones, 5 contrastes, 5 explicaciones y 17 tareas de aplicación.
+
+Contenidos y refuerzo | 8 demostraciones con práctica; 3 ejercicios de biblioteca.
+
+Los nombres de los bloques conservan la organización educativa original; no obligan a construir siete espacios físicos. Las claves de respuesta del documento son para el desarrollo y el docente, no para mostrarlas antes de que el estudiante responda.
+
+01 / Datos y principios matemáticos
+
+Advertencia obligatoria: todos los valores de las tres series son ficticios, simulados con fines educativos. No corresponden a mediciones reales del río Sinú. La serie de referencia se mantiene inmutable; la experimentación usa una copia y la prueba final usa otra serie.
+
+Día | x (día) | Referencia (m) | Prueba final (m) | Práctica (m)
+
+Lunes | 0 | 2,4 | 2,7 | 2,5
+
+Martes | 1 | 2,8 | 3,4 | 2,9
+
+Miércoles | 2 | 3,3 | 3,0 | 2,9
+
+Jueves | 3 | 3,0 | 3,3 | 2,6
+
+Viernes | 4 | 3,6 | 4,1 | 2,6
+
+Sábado | 5 | 3,2 | 3,5 | 3,1
+
+Domingo | 6 | 2,7 | 3,6 | 3,4
+
+Intervalo | Cambio referencia | Clasificación
+
+Lunes–martes | +0,4 m | Aumento
+
+Martes–miércoles | +0,5 m | Aumento
+
+Miércoles–jueves | −0,3 m | Disminución
+
+Jueves–viernes | +0,6 m | Aumento
+
+Viernes–sábado | −0,4 m | Disminución
+
+Sábado–domingo | −0,5 m | Disminución
+
+Resultados de referencia
+
+Máximo: viernes, 3,6 m. Mínimo: lunes, 2,4 m. Rango: 1,2 m. Cambio neto: +0,3 m. Tres aumentos, tres disminuciones y ningún intervalo constante. Mayor aumento: jueves–viernes (+0,6 m). Mayor disminución: sábado–domingo (−0,5 m).
+
+Reglas que deben mantenerse
+
+Variación = valor final − valor inicial (m). Tasa media = variación / tiempo transcurrido (m/día). Rango = máximo − mínimo. La variación neta compara el primer y último valor, no resume todos los cambios intermedios. La mayor disminución es la variación negativa de mayor magnitud. Una tasa entre días iguales no está definida.
+
+Eje horizontal: tiempo en días; eje vertical: nivel en metros. En las funciones, lunes = x = 0 y domingo = x = 6. Entre registros solo hay interpolaciones, no nuevas mediciones. Admitir coma o punto decimal y conservar signos y unidades.
+
+02 / Diagnóstico inicial y verificación final
+
+Cinco retos equivalentes por fase, con series diferentes. Evalúan comparación, diferencias, coordenadas, variaciones, tendencias, tasa media, extremos y argumentación. Cada reto registra la primera y única respuesta, sin pistas, reintentos ni corrección hasta terminar los cinco. No equivale a una calificación definitiva.
+
+Reto | Diagnóstico: pregunta / respuesta | Verificación: pregunta / respuesta
+
+1. Comparar valores | ¿Cuánto mayor es el nivel del viernes (3,6) que el del lunes (2,4)? → 1,2 m. | Viernes (4,1) frente a lunes (2,7) → 1,4 m.
+
+2. Ubicar un registro | Ubicar sábado, 3,2 m (x = 5). | Ubicar martes, 3,4 m (x = 1).
+
+3. Mayor disminución | Identificar el mayor descenso entre días consecutivos. → Sábado–domingo, −0,5 m. | Identificar el mayor descenso. → Viernes–sábado, −0,6 m.
+
+4. Tasa media | Miércoles 3,3 a viernes 3,6, en dos días. → +0,15 m/día. | Miércoles 3,0 a viernes 4,1, en dos días. → +0,55 m/día.
+
+5. Conclusión con evidencia | Máximo único el viernes (3,6 m). Evidencia esperada: viernes. | Máximo único el viernes (4,1 m). Evidencia esperada: viernes.
+
+Afirmaciones para el reto 5
+
+Verdadera: «El nivel más alto fue el del viernes; ningún otro día lo igualó», con 3,6 m en diagnóstico y 4,1 m en la verificación. Falsas en ambas series: «El nivel aumentó todos los días de la semana» y «Como el domingo fue mayor que el lunes, el nivel nunca disminuyó entre un día y el siguiente».
+
+La selección de evidencia del reto 5 debe coincidir con el conjunto requerido; seleccionar todos los días no cuenta como respuesta válida. La explicación posterior puede mostrar el conjunto de datos completo para justificar por qué el viernes es el máximo.
+
+Protección de la medición
+
+Registrar si se consultaron materiales o se realizaron actividades de enseñanza antes del diagnóstico; en tal caso no interpretar el resultado como conocimiento previo independiente. Evitar exponer las soluciones antes de finalizar cada fase.
+
+03 / Lectura, organización y coordenadas
+
+Base Sinú · Comparación de niveles
+
+Clasificar el cambio entre lunes y martes, miércoles y jueves, y sábado y domingo. Relacionar el signo de la resta con la comparación de magnitudes.
+
+Respuesta o criterio: Aumento (+0,4 m), disminución (−0,3 m), disminución (−0,5 m), respectivamente.
+
+Base Sinú · Lectura de una escala graduada
+
+Interpretar niveles en una escala con divisiones de 0,1 m (serie de referencia; escala original de 1,5 a 4,5 m). Leer los valores de jueves y sábado.
+
+Respuesta o criterio: Jueves: 3,0 m. Sábado: 3,2 m. Distinguir marcas y unidad.
+
+Base Sinú · Organización de registros
+
+Organizar los siete registros desordenados en orden cronológico, conservando la asociación día–nivel.
+
+Respuesta o criterio: Lunes 2,4; martes 2,8; miércoles 3,3; jueves 3,0; viernes 3,6; sábado 3,2; domingo 2,7 m. No omitir ni duplicar días.
+
+Base Sinú · Información necesaria para registrar datos
+
+Reconocer qué información permite interpretar una medición y completar los siete registros.
+
+Respuesta o criterio: Día/tiempo, valor del nivel y unidad (m). No son pertinentes el color de camisa ni un número al azar.
+
+Coordenadas · Ejes, unidades y un punto
+
+Identificar eje horizontal y vertical; asignar al vertical el nivel del agua en metros y al horizontal el tiempo en días; ubicar miércoles, 3,3 m.
+
+Respuesta o criterio: Eje X: tiempo/días. Eje Y: nivel del agua/m. Punto (miércoles; 3,3 m), o (2; 3,3).
+
+Coordenadas · Construcción de la gráfica
+
+Representar correctamente los siete pares ordenados de la serie de referencia y relacionarlos mediante segmentos consecutivos.
+
+Respuesta o criterio: (0; 2,4), (1; 2,8), (2; 3,3), (3; 3,0), (4; 3,6), (5; 3,2), (6; 2,7). Verificar ambas coordenadas; unir sin inventar registros ni extremos.
+
+04 / Variaciones, extremos y tasas
+
+Análisis de los seis intervalos
+
+Para cada par de días consecutivos, clasificar aumento, disminución o constancia y calcular el cambio firmado.
+
+Respuesta o criterio: Los seis cambios de la tabla de la sección 01: +0,4; +0,5; −0,3; +0,6; −0,4; −0,5 m. Se considera completa la tarea cuando se analizan los seis.
+
+Extremos de las variaciones y cambio semanal
+
+Identificar el intervalo de mayor incremento, el de mayor disminución y la variación neta.
+
+Respuesta o criterio: Jueves–viernes (+0,6 m); sábado–domingo (−0,5 m); domingo − lunes = +0,3 m. Tres aumentos y tres disminuciones.
+
+Tres ejercicios de tasa media
+
+1. Lunes a miércoles: cambio total y tasa. 2. Jueves a domingo: cambio total y tasa. 3. ¿En qué intervalo subió más rápido: lunes–miércoles o jueves–viernes?
+
+Respuesta o criterio: 1. +0,9 m; +0,45 m/día. 2. −0,3 m; −0,10 m/día. 3. Jueves–viernes (+0,60 m/día frente a +0,45 m/día).
+
+Trazador matemático transversal
+
+Explorar una serie de datos o un modelo: consultar día y altura, revelar progresivamente registros y segmentos, identificar el signo y la tasa del intervalo, comparar marcas A y B, obtener diferencia de niveles, tiempo transcurrido y tasa media. Permitir exploración hacia adelante y atrás y revisión de la tabla. Un recorrido físico no debe confundirse con tiempo matemático: velocidad, distancia y día son magnitudes distintas.
+
+Reto de predicción o cálculo | Respuesta con la serie de referencia
+
+Predecir cambio del día 1 al 2 | Sube: 2,8 a 3,3 m; +0,50 m/día.
+
+Predecir cambio del día 3 al 4 | Sube: 3,0 a 3,6 m; +0,60 m/día.
+
+Tasa media desde día 0 a día 2 | +0,45 m/día.
+
+Tasa media desde día 0 a día 4 | +0,30 m/día.
+
+Estos cuatro puntos de control también se generan a partir de los datos experimentales o modelos activos: recalcular las respuestas y contrastar la predicción después de observar el intervalo. Distinguir cambio total, tasa del tramo y tasa instantánea cuando corresponda.
+
+05 / Experimentación con datos
+
+Cinco experimentos guiados más exploración libre. Se trabaja con siete valores experimentales independientes de la referencia; los niveles originales se pueden restaurar sin modificarlos. La simulación utiliza niveles de 1,5 a 4,5 m en incrementos de 0,1 m. No pretende reproducir la hidrología real.
+
+En cada experimento: registrar una predicción antes de modificar los datos, experimentar, comprobar la condición matemática, contrastar la predicción y explicar lo observado. Registrar valores, resultado y explicación en una bitácora. Una predicción equivocada es una oportunidad de aprendizaje, no impide demostrar la condición después.
+
+Experimento 1 · Gráfica completamente creciente
+
+Predecir qué condición debe cumplir una gráfica creciente durante toda la semana y construir una serie que la satisfaga.
+
+Respuesta o criterio: Las seis diferencias deben ser estrictamente positivas. No basta domingo > lunes. Ejemplo válido: 1,5; 1,8; 2,1; 2,4; 2,7; 3,0; 3,3 m.
+
+Experimento 2 · Miércoles como máximo único
+
+Construir una serie en la que miércoles tenga un nivel mayor que todos los demás.
+
+Respuesta o criterio: Miércoles debe superar estrictamente a los otros seis valores. Ejemplo: 2,4; 2,8; 4,0; 3,0; 3,6; 3,2; 2,7 m.
+
+Experimento 3 · Dos máximos iguales
+
+Construir exactamente dos días que compartan el valor máximo. Predecir qué significa esta situación.
+
+Respuesta o criterio: Dos días tienen el mismo valor más alto; los demás son menores. Ejemplo: 2,4; 2,8; 3,6; 3,0; 3,6; 3,2; 2,7 m. El rango no desaparece.
+
+Experimento 4 · Intervalo sin variación
+
+Generar al menos dos días consecutivos con el mismo nivel. Predecir la variación del intervalo.
+
+Respuesta o criterio: 0 m. Ejemplo: 2,4; 2,8; 2,8; 3,0; 3,6; 3,2; 2,7 m.
+
+Experimento 5 · Inicio y final iguales
+
+Generar una semana con lunes = domingo y al menos tres intervalos no nulos.
+
+Respuesta o criterio: Cambio neto 0 m aunque existan cambios intermedios. Ejemplo: 2,4; 2,8; 3,3; 3,0; 3,6; 3,2; 2,4 m.
+
+Todas las series de ejemplo son soluciones ilustrativas calculadas a partir de las condiciones del proyecto; no son respuestas únicas.
+
+06 / Cinco desafíos de aplicación
+
+Los cinco desafíos aplican lo aprendido a problemas diferenciados. Cada uno tiene una acción inicial y una comprobación de interpretación o registro. Se preserva el problema matemático, no una forma obligatoria de representarlo.
+
+Desafío 1 · Localizar el máximo
+
+Identificar simultáneamente el día de mayor nivel y su altura exacta; registrar ambos valores.
+
+Respuesta o criterio: Viernes, 3,6 m. La solución necesita tanto el día como el nivel.
+
+Desafío 2 · Localizar el mínimo
+
+Comparar los niveles y localizar el menor; registrar el día y el valor.
+
+Respuesta o criterio: Lunes, 2,4 m.
+
+Desafío 3 · Mayor incremento
+
+Seleccionar entre los seis intervalos el de mayor aumento y calcular su variación firmada.
+
+Respuesta o criterio: Jueves–viernes: 3,6 − 3,0 = +0,6 m.
+
+Desafío 4 · Completar un dato faltante y su variación
+
+Reconstruir el extremo del intervalo sábado–domingo a partir del registro correcto del domingo. Clasificar el tramo y calcular el cambio.
+
+Respuesta o criterio: Domingo = 2,7 m. Sábado = 3,2 m. Disminución; 2,7 − 3,2 = −0,5 m. La magnitud de la disminución es 0,5 m.
+
+Desafío 5 · Calibración de extremos y rango
+
+Identificar por separado máximo y mínimo, determinar su diferencia e interpretar qué representa.
+
+Respuesta o criterio: Máximo 3,6 m; mínimo 2,4 m; rango 1,2 m. Significa que el nivel más alto supera al más bajo en 1,2 m; no que el río haya subido 1,2 m durante toda la semana ni que ese sea su promedio.
+
+Retroalimentación esperada
+
+Orientar a comparar todos los valores, distinguir máximo de mayor incremento, mínimo de mayor disminución, magnitud de cambio de signo, y rango de cambio neto. Registrar los errores y ayudas, sin confundir la finalización tras varios intentos con acierto autónomo.
+
+07 / Argumentación e informe
+
+Argumentación guiada
+
+Evaluar la afirmación: «El río presentó una tendencia creciente durante toda la semana porque el domingo su nivel fue superior al del lunes». Decidir si es correcta, seleccionar evidencia pertinente y construir o escoger la conclusión mejor fundamentada.
+
+Respuesta o criterio: Incorrecta. Hubo un aumento neto de +0,3 m, pero tres intervalos de disminución; no fue creciente toda la semana.
+
+Evidencias y distractores de la tarea guiada
+
+Válidas: domingo 2,7 m frente a lunes 2,4 m (aumento neto +0,3 m); disminuciones miércoles–jueves, viernes–sábado y sábado–domingo; la tendencia depende de todos los intervalos, no solo del inicio y final. No válidas: nunca disminuyó; basta comparar lunes y domingo; el máximo ocurrió el domingo. La conclusión alternativa «siempre bajó» también es falsa.
+
+Explicación propia con evidencias
+
+Responder con palabras propias: ¿Fue creciente la tendencia del nivel del río simulado durante toda la semana? Seleccionar al menos dos evidencias concretas y explicar su relación con la afirmación.
+
+Respuesta o criterio: No existe una redacción única. Se espera distinguir cambio neto de cambios intermedios y sustentar la conclusión con datos. El original pide al menos dos evidencias, un texto de al menos 40 caracteres y revisar la autoevaluación; esos mínimos son condiciones de entrega, no una medición de la calidad.
+
+Evidencias disponibles: máximo, mínimo, rango, cambio neto y los seis intervalos de la serie. Autoevaluación: afirmación clara; al menos dos datos con día y valor; conexión de datos con afirmación; consideración de aumentos y disminuciones.
+
+Rúbrica de argumentación (revisión humana)
+
+Criterio | 0 puntos | 1 punto | 2 puntos
+
+Exactitud | Incorrecta o contradice datos. | Parcial o imprecisa. | Correcta y precisa.
+
+Evidencia | Ausente o no pertinente. | Parcial o sin día/valor. | Datos concretos y pertinentes.
+
+Coherencia | No conecta datos y afirmación. | Conexión parcial o contradictoria. | Conexión lógica.
+
+Límites | No los menciona. | Límite general. | Límites concretos de datos/modelo.
+
+Total de la rúbrica: 0 a 8, solo cuando los cuatro criterios se han valorado. No calificar automáticamente el texto. Completar los cinco retos de verificación final (sección 02) y entregar el informe con evidencias y resultados separados.
+
+08 / Profundización: niveles 1 y 2
+
+Centro de modelación matemática: cinco niveles formativos opcionales, independientes de la evaluación principal. Cada nivel conserva el ciclo Predecir → Observar → Explicar → Aplicar. Registrar la predicción antes de revelar su corrección, realizar una exploración, contrastar, explicar con palabras propias y resolver todas las tareas de aplicación. En el original la explicación requiere al menos 20 caracteres como mínimo de registro, no como criterio de calidad.
+
+Nivel 1 · Función constante
+
+Predicción: para h(x) = 2,50 m entre días 0 y 6, ¿cuánto vale la tasa media entre dos días distintos? Respuesta: 0 m/día; 2,50 m es la altura, no la tasa.
+
+Observación y explicación: cambiar c en h(x) = c; comparar tabla, gráfica y valores A/B; explicar por qué la tasa siempre es cero aunque la altura sea grande.
+
+Aplicación 1: construir h(x) = 3,20 (a = b = 0). Aplicación 2: calcular la tasa entre día 2 y día 6 para ese modelo: (3,20 − 3,20) / 4 = 0 m/día.
+
+Nivel 2 · Función lineal o afín
+
+Predicción: en h(x) = 0,30x + 2,00, ¿qué representa 0,30? Respuesta: el aumento de 0,30 m por día; 2,00 m es la altura inicial.
+
+Observación y explicación: variar pendiente b y altura inicial c; contrastar efectos sobre valores, fórmula y gráfica. Explicar qué cambia al modificar cada parámetro.
+
+Aplicación 1: altura inicial 1,50 m y aumento de 0,40 m/día → h(x) = 0,40x + 1,50. Aplicación 2: inicio 4,20 m y disminución de 0,30 m/día → h(x) = −0,30x + 4,20. Aplicación 3: en el ejemplo h(x) = 0,30x + 2,00, ¿cuándo llega a 3,50 m? → x = 5.
+
+x (día) | 0 | 1 | 2 | 3 | 4 | 5 | 6
+
+Constante de ejemplo | 2,50 | 2,50 | 2,50 | 2,50 | 2,50 | 2,50 | 2,50
+
+Afín de ejemplo | 2,00 | 2,30 | 2,60 | 2,90 | 3,20 | 3,50 | 3,80
+
+Ayuda formativa
+
+Constante: ¿cambia el valor entre A y B? Ejemplo distinto: h(x) = 1,80, tasa 0 entre días 1 y 4. Afín: ¿qué número multiplica a x y cuál es el valor en x = 0? Ejemplo distinto: g(x) = 0,50x + 1,00 alcanza 3,00 m en x = 4.
+
+09 / Profundización: niveles 3 y 4
+
+Nivel 3 · Representación por tramos
+
+Predicción: entre martes 2,8 m y miércoles 3,3 m, ¿qué es 3,05 m en el día 1,5? Respuesta: interpolación lineal, estimación y no registro medido.
+
+Observación y explicación: explorar la serie, comparar tasas entre A y B y diferenciar valores registrados en días enteros de valores intermedios estimados. Explicar qué indica y qué no indica la tasa de un tramo.
+
+Aplicación 1: mayor aumento de un día → jueves–viernes (+0,60 m/día). Aplicación 2: tasa del día 0 al 6 → +0,05 m/día. Aplicación 3: interpolar el día 3,5 entre 3,0 y 3,6 m → 3,30 m (estimación).
+
+Nivel 4 · Función cuadrática
+
+Modelo de referencia: h(x) = −0,10x² + 0,60x + 2,00. Dominio [0; 6].
+
+x | 0 | 1 | 2 | 3 | 4 | 5 | 6
+
+h(x) (m) | 2,00 | 2,50 | 2,80 | 2,90 | 2,80 | 2,50 | 2,00
+
+Tasa al día siguiente | +0,50 | +0,30 | +0,10 | −0,10 | −0,30 | −0,50 | —
+
+Predicción: ¿cómo cambian las tasas consecutivas? Respuesta: decrecen en 0,20 m/día de un intervalo al siguiente, pasan de positivas a negativas. Observación: variar a, b y c; observar concavidad, vértice, simetría, tasas y tangente. Explicación: en x = 3, pendiente instantánea 0, pero las tasas vecinas +0,10 y −0,10 no son cero.
+
+Aplicación 1: construir parábola con a > 0 y vértice entre x = 2 y 4. Aplicación 2: construir parábola con a < 0 y máximo en x = 2. Aplicación 3: pendiente instantánea del ejemplo en x = 3 → 0 m/día. Aplicación 4: tasa media en [3; 4] → −0,10 m/día. Aplicación 5: día simétrico a x = 1 respecto de x = 3 → x = 5.
+
+Fórmulas: vértice x = −b/(2a), eje de simetría x = −b/(2a), h′(x) = 2ax + b; tasa media cuadrática = a(x₁ + x₂) + b. La tasa media pertenece a un intervalo y la pendiente instantánea a un punto. Si a = 0, no hay vértice parabólico ni eje de simetría de ese tipo.
+
+10 / Profundización: nivel 5
+
+Modelación e interpretación crítica
+
+Predicción: si se ajustan una recta y una parábola a los siete registros, ¿cuál tendrá siempre menos error? Respuesta: no necesariamente una u otra; depende de los parámetros y la medida de error. Más parámetros no garantizan mejor capacidad predictiva.
+
+Observación: contrastar la serie de referencia con modelos, cambiar parámetros y analizar errores por día, error absoluto medio (EAM) y error máximo. Error firmado = modelo − dato; EAM = suma de los valores absolutos de los errores / número de registros. El signo indica sobreestimación o subestimación.
+
+Explicación: justificar cuál modelo describe mejor los datos, con cifras, e identificar qué conclusiones no se pueden obtener de siete registros simulados.
+
+Aplicación 1 · Ajustar una recta
+
+Construir una función afín no constante cuyo EAM sea menor o igual a 0,30 m.
+
+Respuesta o criterio: Cualquier modelo que satisfaga el criterio. Ejemplo: h(x) = 0,07x + 2,79, EAM ≈ 0,2743 m.
+
+Aplicación 2 · Ajustar una parábola
+
+Construir una función cuadrática cuyo EAM sea estrictamente menor que 0,20 m.
+
+Respuesta o criterio: Cualquier modelo que satisfaga el criterio. Ejemplo: h(x) = −0,09x² + 0,59x + 2,36, EAM ≈ 0,1486 m.
+
+Aplicación 3 · Clasificar tres situaciones
+
+a) Afirmar que entre los días 0 y 6 el nivel subió 0,30 m. b) Estimar con el modelo el día 3,5. c) Estimar con el modelo el día 9.
+
+Respuesta o criterio: a) Descripción. b) Interpolación. c) Extrapolación (fuera del dominio observado, con mayor incertidumbre).
+
+Aplicación 4 · Información para predecir el río real
+
+Identificar información adicional pertinente para hacer predicciones sobre el río real.
+
+Respuesta o criterio: Mediciones reales durante más días; lluvias y caudal aguas arriba; ubicación, método de medición y unidades; temporada e historial del río. La regla original acepta al menos tres de estas cuatro y ningún distractor (color de la representación).
+
+Finalizar con una reflexión propia sobre los límites de los datos y modelos, disponible para autoevaluación o revisión docente con la rúbrica de cuatro criterios de la sección 07. No afecta el resultado del recorrido principal.
+
+11 / Contenidos y prácticas complementarias
+
+Ocho temas consultables de manera independiente: explicación, demostración manipulable y práctica. Se debe registrar si fueron consultados antes del diagnóstico. Los temas pueden integrarse de cualquier manera en la nueva experiencia.
+
+Tema / demostración | Práctica y respuesta
+
+1. Lectura de datos: relacionar día, fila y punto. | Identificar el día de mayor nivel → viernes, 3,6 m.
+
+2. Plano cartesiano: explorar pares ordenados. | Ubicar (jueves; 3,0 m).
+
+3. Gráficas: construir puntos y luego segmentos. | Detectar el punto erróneo: viernes aparece como 3,0 m en vez de 3,6 m. Los otros seis son correctos.
+
+4. Variaciones: comparar dos días. | Clasificar los seis tramos de la serie de práctica (sección 01): aumenta, igual, disminuye, igual, aumenta, aumenta. Cambios +0,4; 0; −0,3; 0; +0,5; +0,3 m.
+
+5. Extremos y rango: mostrar máximo y mínimo. | Calcular rango de referencia: 1,2 m.
+
+6. Tasa media: comparar cambio y tiempo. | Miércoles a viernes: (3,6 − 3,3)/2 = +0,15 m/día.
+
+7. Argumentación: relacionar afirmaciones con evidencia. | «El nivel subió entre lunes y miércoles»: exigir lunes y miércoles; martes es admisible como evidencia adicional. Rechazar días ajenos al intervalo.
+
+8. Modelación: explorar a, b y c. | Para y = 0,30x + 2, calcular y en x = 5 → 3,50 m.
+
+Biblioteca de refuerzo: tres actividades adicionales
+
+Ordenar: reconstruir la semana de lunes a domingo. Relacionar: emparejar los primeros cuatro intervalos con +0,4; +0,5; −0,3; +0,6 m. Completar: día y valor máximo: viernes, 3,6 m.
+
+El proyecto incluye como recursos opcionales PhET (pendiente e intersección y funciones cuadráticas) y GeoGebra (calculadora gráfica). Son complementos, no requisitos para completar el OVA. No se verificó de nuevo su disponibilidad en esta extracción.
+
+12 / Evaluación, seguimiento y mediación
+
+Registro de aprendizaje
+
+El inventario original tiene 24 hitos principales: 5 en Base Sinú (incluido diagnóstico), 2 de coordenadas, 3 de variaciones, 5 experimentos, 5 desafíos y 4 finales. De estos, 19 se cuentan como actividades con comprobaciones de práctica/aplicación; el diagnóstico, la verificación final, la terminal de registros, el texto argumentado y el informe se siguen por separado.
+
+Diferenciar actividad completada, primer intento correcto, respuestas incorrectas, reintentos, ayudas recibidas, resolución autónoma y evaluación final. El indicador original de primer intento cuenta actividades sin errores previos; para interpretar autonomía debe comprobarse adicionalmente que no recibió pistas. No confundir estos indicadores con dominio, nota escolar ni velocidad de juego.
+
+Informe de aprendizaje
+
+Presentar diagnóstico y verificación final (cinco retos por fase), habilidades observadas (necesita apoyo, en desarrollo, seguro), avances respecto al inicio, habilidades mantenidas y aspectos por reforzar. Conservar resultados de los cinco desafíos, comprobaciones por habilidad, explicaciones, evidencias, rúbrica y registros de laboratorio. Permitir obtener una evidencia revisable por el docente. Registrar resultados de la modelación opcional por separado: niveles y tareas, predicciones acertadas, reintentos, ayudas, explicaciones y reflexión.
+
+Mediación de SINU-01
+
+Ayuda breve y escalonada: primero una pregunta que oriente el razonamiento, después una pista conceptual y, tras un intento propio, un ejemplo guiado diferente. Adaptar la ayuda a errores de signo, elección del intervalo, unidades, parámetros, interpolación, extrapolación, vértice, simetría, tasas y límites del modelo. No proporcionar respuestas directas durante las pruebas ni antes del intento autónomo.
+
+Ejemplos de apoyo: si los niveles de los días 2 y 3 son 1,0 y 2,0 m, estimar día 2,5 = 1,5 m (no medido). En p(x) = −0,20x² + 1,20x + 1,00, vértice (3; 2,80), pendiente instantánea cero y tasas vecinas +0,20 y −0,20. Para datos 1; 2; 2 y modelo 0,5x + 1,2: errores +0,2; −0,3; +0,2, EAM ≈ 0,23 m.
+
+Procedencia y alcance
+
+Extracción y síntesis de SinuQuest-V7.1-Fusion.zip: nueve módulos de actividades, definición de datos y evaluaciones, funciones, trazador, modelación, contenidos complementarios, mediación y estado de progreso. Los ejemplos de soluciones de experimentos y de ajuste de modelos son derivados calculados, no nuevos contenidos obligatorios. Se conserva el fondo pedagógico; la presentación, narrativa, orden espacial y mecánicas quedan abiertos al diseño del nuevo proyecto.
+
+Créditos originales: Acosprimi Polo Romero · Universidad de Córdoba · Licenciatura en Informática · Inteligencia Artificial Aplicada a la Educación · Docente: Ing. MsC. Víctor Castro Pérez.
